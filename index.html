@@ -656,7 +656,7 @@ const WIN_A=4, WIN_B=14;            /* index 4 = 17:00 · index 14 = 03:00 (excl
 const LINES=[
   {id:'L1',mbu:1,name:'Line 1'},{id:'L2',mbu:1,name:'Line 2'},
   {id:'L3',mbu:2,name:'Line 3'},{id:'L4',mbu:2,name:'Line 4'},
-  {id:'L5',mbu:3,name:'Line 5'},{id:'L6',mbu:1,name:'Line 6'}
+  {id:'L5',mbu:3,name:'Line 5'},{id:'L6',mbu:3,name:'Line 6'}
 ];
 const MBU_C={1:'var(--m1)',2:'var(--m2)',3:'var(--m3)'};
 const MBU_HEX={1:'#D98E0B',2:'#2E86AB',3:'#9A6BC0'};
@@ -706,7 +706,7 @@ function buildBoard(){
     const h=(START+i)%24, night=h>=18||h<6;
     const c=document.createElement('div');
     c.className='hcell'+(night?' night':'')+(h===0?' mid':'')+(inWin(i)?' win':'');
-    c.innerHTML=slotLabel(i)+(h===0?'<small>MIDNIGHT</small>':(i===0?'<small>SHIFT START</small>':(i===WIN_A?'<small>WINDOW IN</small>':(i===WIN_B?'<small>WINDOW END</small>':''))));
+    c.innerHTML=slotLabel(i)+(h===0?'<small>MIDNIGHT</small>':(i===0?'<small></small>':(i===WIN_A?'<small>WINDOW IN</small>':(i===WIN_B?'<small>WINDOW END</small>':''))));
     head.appendChild(c);
   }
   const chartRow=document.querySelector('.chart-row');
