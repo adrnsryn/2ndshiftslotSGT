@@ -21,9 +21,11 @@
   --gold:#E8C15C;
   --m1:#D98E0B; --m2:#2E86AB; --m3:#9A6BC0;
   --m1d:#8A5A06; --m2d:#1F5E7A; --m3d:#6B4390;
-  /* soft bright yellow — 17:00 → 03:00 window */
+  /* soft bright yellow — 17:00 → 02:00 window */
   --win:#F5C21B; --win2:#FFE066; --win3:#FFE873; --win-deep:#8A6A06; --win-ink:#3A2E05;
   --win-tint:rgba(245,194,27,.17); --win-line:rgba(214,164,10,.6);
+  /* ISHOMA break — coffee hatch, 18:00 → 19:00 */
+  --brk:#B0703C; --brk2:#D89A63; --brk-deep:#7C4A22; --brk-tint:rgba(176,112,60,.16);
   --fd:'Space Grotesk',system-ui,sans-serif;
   --fu:'Inter',system-ui,sans-serif;
   --fm:'IBM Plex Mono',ui-monospace,monospace;
@@ -50,7 +52,7 @@ mark{background:var(--win2);color:var(--win-ink);border-radius:3px;padding:0 2px
 .bg i{position:absolute;border-radius:50%;filter:blur(80px);display:block}
 .bg .n1{width:720px;height:720px;left:-220px;top:-260px;background:radial-gradient(circle,rgba(47,123,79,.14),transparent 65%);animation:dr1 30s ease-in-out infinite alternate}
 .bg .n2{width:640px;height:640px;right:-200px;top:12%;background:radial-gradient(circle,rgba(245,194,27,.18),transparent 65%);animation:dr2 36s ease-in-out infinite alternate}
-.bg .n3{width:900px;height:420px;left:12%;bottom:-260px;background:radial-gradient(ellipse,rgba(31,110,140,.09),transparent 65%);animation:dr1 42s ease-in-out infinite alternate-reverse}
+.bg .n3{width:900px;height:420px;left:12%;bottom:-260px;background:radial-gradient(ellipse,rgba(176,112,60,.1),transparent 65%);animation:dr1 42s ease-in-out infinite alternate-reverse}
 .bg .grain{position:absolute;inset:0;filter:none;border-radius:0;opacity:.05;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
 @keyframes dr1{from{transform:translate(0,0)}to{transform:translate(80px,50px)}}
@@ -73,6 +75,7 @@ mark{background:var(--win2);color:var(--win-ink);border-radius:3px;padding:0 2px
 .badge{font-family:var(--fm);font-size:10.5px;letter-spacing:.06em;color:var(--ink2);border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:5px 11px;white-space:nowrap}
 .badge b{color:var(--amber2)}
 .badge .w{color:var(--win-deep);background:var(--win-tint);border-radius:5px;padding:1px 5px}
+.badge .k{color:var(--brk-deep);background:var(--brk-tint);border-radius:5px;padding:1px 5px}
 .btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;font-size:12.5px;font-weight:600;padding:8px 14px;border:1px solid transparent;transition:.18s;white-space:nowrap;background:none}
 .btn svg{flex:none}
 .btn-pri{background:linear-gradient(150deg,#F2B33D,var(--amber));color:#221302;box-shadow:0 4px 16px -4px rgba(233,162,27,.5),inset 0 1px 0 rgba(255,255,255,.4)}
@@ -87,7 +90,7 @@ mark{background:var(--win2);color:var(--win-ink);border-radius:3px;padding:0 2px
 main{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:92px 22px 40px}
 section{scroll-margin-top:74px}
 .eyebrow{display:flex;align-items:center;gap:9px;font-family:var(--fm);font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--green-deep)}
-.eyebrow::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--green),var(--amber) 55%,var(--win));border-radius:2px}
+.eyebrow::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--green),var(--amber) 45%,var(--win) 72%,var(--brk));border-radius:2px}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;margin-bottom:24px}
@@ -96,20 +99,24 @@ section{scroll-margin-top:74px}
 .lede{font-size:14.5px;line-height:1.7;color:var(--ink2);max-width:62ch}
 .lede b{color:var(--amber-deep)} .lede .c{color:var(--cyan-deep)}
 .lede .m{color:var(--win-deep);background:var(--win-tint);border-radius:5px;padding:1px 5px;font-weight:600}
+.lede .k{color:var(--brk-deep);background:var(--brk-tint);border-radius:5px;padding:1px 5px;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--fm);font-size:10.5px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 12px;box-shadow:var(--sh)}
-.chip svg{color:var(--amber2)} .chip.cy svg{color:var(--cyan)} .chip.vi svg{color:var(--violet)} .chip.yl svg{color:#C79A0A}
+.chip svg{color:var(--amber2)} .chip.cy svg{color:var(--cyan)} .chip.vi svg{color:var(--violet)} .chip.yl svg{color:#C79A0A} .chip.brk svg{color:var(--brk)}
 .chip.yl{background:linear-gradient(120deg,rgba(255,224,102,.35),var(--surface));border-color:rgba(214,164,10,.45)}
+.chip.brk{background:linear-gradient(120deg,rgba(216,154,99,.28),var(--surface));border-color:rgba(176,112,60,.45)}
 /* convoy panel */
 .convoy{background:linear-gradient(170deg,var(--surface),var(--bg1));border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:16px 18px 12px;position:relative;overflow:hidden}
-.convoy::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--m1),var(--m2) 45%,var(--win) 78%,var(--m3))}
+.convoy::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--m1),var(--m2) 40%,var(--win) 68%,var(--brk) 86%,var(--m3))}
 .convoy-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .convoy-h b{font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .convoy-h span{font-family:var(--fm);font-size:10px;color:var(--amber2)}
 .road{position:relative;height:74px;border-radius:10px;background:
   repeating-linear-gradient(90deg,transparent 0 26px,rgba(36,43,32,.2) 26px 40px) center/100% 2px no-repeat,
   linear-gradient(180deg,#F7F2E4,#EFE8D6);border:1px solid var(--line);overflow:hidden}
-.road .win{position:absolute;top:0;bottom:0;left:23.5%;width:58.8%;background:rgba(245,194,27,.2);border-left:1px dashed var(--win-line);border-right:1px dashed var(--win-line)}
+.road .win{position:absolute;top:0;bottom:0;left:23.53%;width:52.94%;background:rgba(245,194,27,.2);border-left:1px dashed var(--win-line);border-right:1px dashed var(--win-line)}
+.road .brk{position:absolute;top:0;bottom:0;left:29.41%;width:5.88%;
+  background:repeating-linear-gradient(45deg,rgba(176,112,60,.3) 0 4px,rgba(176,112,60,.08) 4px 8px);border-left:1px dashed var(--brk);border-right:1px dashed var(--brk)}
 .road::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(180deg,transparent,rgba(245,194,27,.14))}
 .rig{position:absolute;bottom:16px;left:-70px;animation:drive 9s linear infinite;filter:drop-shadow(0 5px 6px rgba(60,52,30,.25))}
 .rig.r2{animation-duration:12s;animation-delay:3.2s;transform:scale(.82)}
@@ -135,6 +142,7 @@ section{scroll-margin-top:74px}
 .pill.gr{background:rgba(47,123,79,.12);color:var(--green-deep)}
 .pill.vi{background:rgba(138,95,176,.12);color:var(--violet-deep)}
 .pill.yl{background:rgba(245,194,27,.24);color:var(--win-deep)}
+.pill.brk{background:var(--brk-tint);color:var(--brk-deep)}
 
 .sec-head{display:flex;align-items:baseline;gap:14px;margin:30px 0 12px;flex-wrap:wrap}
 .sec-head h2{font-family:var(--fd);font-weight:600;font-size:25px}
@@ -165,7 +173,7 @@ section{scroll-margin-top:74px}
 .fchip:hover{color:var(--ink);border-color:var(--dim)}
 .fchip.on{color:var(--ink);border-color:var(--fc,var(--amber2));background:color-mix(in srgb,var(--fc,var(--amber)) 12%,transparent)}
 .fchip.on .d{background:var(--fc,var(--amber));box-shadow:0 0 8px var(--fc,var(--amber))}
-.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;width:190px;color:var(--muted);transition:.15s}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;width:180px;color:var(--muted);transition:.15s}
 .search:focus-within{border-color:var(--amber2);box-shadow:0 0 0 3px var(--amber-glow)}
 .search input{border:0;background:none;font-size:12px;width:100%;outline:none;color:var(--ink)}
 .search input::placeholder{color:var(--dim)}
@@ -178,6 +186,8 @@ section{scroll-margin-top:74px}
 .tgl.add.on .d{background:var(--green);box-shadow:0 0 8px var(--green)}
 .tgl.win.on{border-color:#D6A40A;color:var(--win-deep);background:rgba(245,194,27,.2)}
 .tgl.win.on .d{background:var(--win);box-shadow:0 0 8px var(--win)}
+.tgl.brk.on{border-color:var(--brk);color:var(--brk-deep);background:var(--brk-tint)}
+.tgl.brk.on .d{background:var(--brk);box-shadow:0 0 8px var(--brk)}
 .mini-sel{display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:10px;color:var(--muted)}
 .mini-sel select{background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:5px 7px;font-family:var(--fm);font-size:10.5px;color:var(--ink2);outline:none}
 .mini-sel select:focus{border-color:var(--amber2)}
@@ -185,40 +195,56 @@ section{scroll-margin-top:74px}
 .hintline{font-family:var(--fm);font-size:9.5px;color:var(--dim);width:100%;padding-top:2px}
 .hintline b{color:var(--green-deep)}
 .hintline i{font-style:normal;color:var(--win-deep)}
+.hintline u{text-decoration:none;color:var(--brk-deep)}
 
 /* ---------- board grid ---------- */
 .board-scroll{overflow-x:auto;position:relative}
 .board{min-width:1210px;position:relative;padding:0 0 6px}
 .row{display:grid;grid-template-columns:var(--lw) repeat(17,1fr);position:relative;z-index:1}
-/* window ribbon */
+/* ribbons */
 .row.ribbon{height:30px;background:var(--surface2);border-bottom:1px solid var(--line)}
 .rlab{position:sticky;left:0;z-index:5;background:var(--surface2);border-right:1px solid var(--line);display:flex;align-items:center;padding:0 14px;
   font-family:var(--fm);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.row.ribbon.breakrow .rlab{color:var(--brk-deep)}
 .rtrack{grid-column:2/-1;position:relative}
 .rband{position:absolute;top:5px;bottom:5px;border-radius:6px;background:linear-gradient(90deg,var(--win2),var(--win));
   display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--fm);font-size:9.5px;font-weight:600;color:var(--win-ink);letter-spacing:.04em;
   box-shadow:0 2px 10px -3px rgba(214,164,10,.7),inset 0 1px 0 rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;padding:0 8px}
 .rband b{font-weight:600;opacity:.85}
-.board.no-window .row.ribbon{display:none}
-/* vertical window band across lanes + chart */
+.rband.brk{background:repeating-linear-gradient(45deg,var(--brk2) 0 5px,var(--brk) 5px 10px);color:#FFF6EC;
+  box-shadow:0 2px 10px -3px rgba(124,74,34,.7),inset 0 1px 0 rgba(255,255,255,.3);font-size:9px;letter-spacing:.08em}
+.brk-note{position:absolute;top:0;bottom:0;display:flex;align-items:center;font-family:var(--fm);font-size:9px;color:var(--brk-deep);white-space:nowrap;padding-left:9px}
+.board.no-window .row.ribbon:not(.breakrow){display:none}
+.board.no-break .row.ribbon.breakrow{display:none}
+/* vertical bands */
 .band{position:absolute;top:0;bottom:0;z-index:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(245,194,27,.19),rgba(245,194,27,.08));
   border-left:1.5px dashed var(--win-line);border-right:1.5px dashed var(--win-line)}
 .band::before,.band::after{content:"";position:absolute;left:-1.5px;right:-1.5px;height:3px;background:var(--win);opacity:.85}
 .band::before{top:0}.band::after{bottom:0}
-.board.no-window .band{display:none}
+.band.breakband{background:repeating-linear-gradient(45deg,rgba(176,112,60,.22) 0 6px,rgba(176,112,60,.06) 6px 12px);
+  border-left:1.5px dashed var(--brk);border-right:1.5px dashed var(--brk)}
+.band.breakband::before,.band.breakband::after{background:var(--brk)}
+.board.no-window .band:not(.breakband){display:none}
+.board.no-break .band.breakband{display:none}
 .row.head{height:44px;border-bottom:1px solid var(--line2);background:var(--surface2)}
 .hlab{position:sticky;left:0;z-index:5;background:var(--surface2);display:flex;align-items:center;padding:0 14px;font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--line)}
 .hcell{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;color:var(--ink2);border-right:1px solid rgba(226,218,195,.7);position:relative;transition:background .2s,color .2s}
 .hcell.night{color:var(--cyan-deep)}
-.hcell.win{background:rgba(245,194,27,.24);color:var(--win-deep);font-weight:600;box-shadow:inset 0 -2px 0 var(--win)}
+.hcell.win{background-color:rgba(245,194,27,.24);color:var(--win-deep);font-weight:600;box-shadow:inset 0 -2px 0 var(--win)}
+.hcell.break{background-image:repeating-linear-gradient(45deg,rgba(176,112,60,.2) 0 4px,transparent 4px 8px);color:var(--brk-deep)}
+.hcell.win.break{box-shadow:inset 0 2px 0 var(--brk),inset 0 -2px 0 var(--win)}
 .hcell.mid{box-shadow:inset 2px 0 0 var(--cyan)}
 .hcell.win.mid{box-shadow:inset 2px 0 0 var(--cyan),inset 0 -2px 0 var(--win)}
 .hcell small{font-size:8px;color:var(--dim);letter-spacing:.08em}
 .hcell.mid small{color:var(--cyan)}
 .hcell.win small{color:#B08A08}
-.board.no-window .hcell.win{background:none;color:var(--ink2);font-weight:400;box-shadow:none}
+.hcell.break small{color:var(--brk-deep);font-weight:600}
+.board.no-window .hcell.win{background-color:transparent;color:var(--ink2);font-weight:400;box-shadow:none}
 .board.no-window .hcell.win.mid{box-shadow:inset 2px 0 0 var(--cyan)}
+.board.no-break .hcell.break{background-image:none;color:var(--win-deep)}
+.board.no-break .hcell.win.break{box-shadow:inset 0 -2px 0 var(--win)}
+.board.no-break .hcell.break small{display:none}
 .row.lane-row{height:64px;border-bottom:1px solid var(--line)}
 .llab{position:sticky;left:0;z-index:5;background:var(--surface);display:flex;align-items:center;gap:9px;padding:0 12px;border-right:1px solid var(--line)}
 .mbu{font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.06em;border-radius:6px;padding:3px 6px;flex:none;border:1px solid}
@@ -244,8 +270,8 @@ section{scroll-margin-top:74px}
 .truck .tic{color:var(--tc);flex:none;position:relative}
 .truck .tx{position:relative;min-width:0;line-height:1.25}
 .truck .tid{font-family:var(--fm);font-size:9px;color:var(--muted);letter-spacing:.05em;display:flex;align-items:center;gap:5px}
+.truck .brkic{color:var(--brk);display:inline-flex}
 .truck .tpay{font-family:var(--fm);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;display:flex;align-items:baseline;gap:6px}
-/* duration replaces the old t/h description */
 .truck .tpay small{font-size:10px;color:var(--ink2);font-weight:600;background:var(--surface3);border:1px solid var(--line2);border-radius:5px;padding:1px 5px;letter-spacing:.02em}
 .truck.done .tpay small{color:var(--green-deep);border-color:rgba(47,123,79,.35);background:rgba(47,123,79,.1)}
 .truck .st{width:7px;height:7px;border-radius:50%;background:var(--dim);flex:none}
@@ -263,7 +289,7 @@ section{scroll-margin-top:74px}
 .ghost.bad{border-color:var(--red);background:rgba(194,69,58,.1);color:var(--red-deep)}
 
 /* column highlight + cursor */
-.colhl{position:absolute;top:44px;bottom:0;background:linear-gradient(180deg,rgba(233,162,27,.12),rgba(233,162,27,.04));border-left:1px solid rgba(199,126,10,.35);border-right:1px solid rgba(199,126,10,.35);pointer-events:none;opacity:0;transition:opacity .12s;z-index:2}
+.colhl{position:absolute;top:104px;bottom:0;background:linear-gradient(180deg,rgba(233,162,27,.12),rgba(233,162,27,.04));border-left:1px solid rgba(199,126,10,.35);border-right:1px solid rgba(199,126,10,.35);pointer-events:none;opacity:0;transition:opacity .12s;z-index:2}
 .colhl.show{opacity:1}
 .cursor{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--amber-deep),rgba(138,90,6,.15));z-index:6;pointer-events:none;box-shadow:0 0 12px rgba(233,162,27,.5)}
 .cursor .ct{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:9.5px;font-weight:600;background:var(--amber);color:#221302;border-radius:6px;padding:2px 7px;white-space:nowrap;box-shadow:0 2px 8px rgba(60,52,30,.3)}
@@ -279,13 +305,13 @@ section{scroll-margin-top:74px}
 .barcell .bar{width:62%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#F2B33D,#C77E0A);position:relative;min-height:2px;
   box-shadow:0 0 16px -6px rgba(233,162,27,.5);transition:height .45s cubic-bezier(.2,.8,.25,1),opacity .3s,filter .15s,background .25s,box-shadow .2s}
 .barcell:hover .bar{filter:brightness(1.08)}
-/* soft bright yellow window bars */
 .barcell.win .bar{background:linear-gradient(180deg,var(--win3),#F0BE1E);box-shadow:0 0 18px -6px rgba(245,194,27,.75)}
 .barcell.win .bval{color:var(--win-deep)}
-/* peak = amber ring, keeps the window colour readable */
+.barcell.break .bar{outline:1.5px dashed var(--brk);outline-offset:2px}
+.barcell.break .bval{color:var(--brk-deep)}
 .barcell.peak .bar{box-shadow:0 0 0 2px var(--amber-deep),0 0 24px -4px rgba(233,162,27,.75)}
 .barcell.peak .bval{font-weight:700}
-.barcell.zero .bar{background:var(--line2);box-shadow:none}
+.barcell.zero .bar{background:var(--line2);box-shadow:none;outline:none}
 .barcell.zero .bval{color:var(--dim)}
 .barcell.future .bar{opacity:.45}
 .barcell .bval{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:9.5px;font-weight:600;color:var(--amber2);white-space:nowrap;transition:bottom .45s cubic-bezier(.2,.8,.25,1)}
@@ -294,8 +320,9 @@ section{scroll-margin-top:74px}
 .chartlegend{display:flex;gap:16px;align-items:center;padding:9px 16px;border-top:1px solid var(--line);font-family:var(--fm);font-size:9.5px;color:var(--muted);flex-wrap:wrap}
 .chartlegend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
 .chartlegend i.ring{background:var(--win3);box-shadow:0 0 0 2px var(--amber-deep)}
+.chartlegend i.hatch{background:repeating-linear-gradient(45deg,var(--brk2) 0 3px,var(--brk) 3px 6px)}
 .chartlegend .r{margin-left:auto;color:var(--dim)}
-.emptyboard{position:absolute;inset:44px 0 216px var(--lw);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;z-index:4;background:rgba(244,239,226,.78);backdrop-filter:blur(2px)}
+.emptyboard{position:absolute;inset:104px 0 216px var(--lw);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;z-index:4;background:rgba(244,239,226,.78);backdrop-filter:blur(2px)}
 .emptyboard.show{display:flex}
 .emptyboard b{font-family:var(--fd);font-size:17px}
 .emptyboard p{font-size:12px;color:var(--muted)}
@@ -308,7 +335,7 @@ section{scroll-margin-top:74px}
 .panel-h .cnt{font-family:var(--fm);font-size:10px;color:var(--muted)}
 .panel-h .sp{flex:1}
 .mani-wrap{overflow-x:auto;max-height:430px;overflow-y:auto}
-table.mani{width:100%;border-collapse:collapse;font-size:12px;min-width:660px}
+table.mani{width:100%;border-collapse:collapse;font-size:12px;min-width:680px}
 .mani th{position:sticky;top:0;z-index:2;background:var(--surface2);text-align:left;font-family:var(--fm);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:9px 11px;border-bottom:1px solid var(--line2);white-space:nowrap}
 .mani th button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;display:flex;gap:5px;align-items:center;padding:0}
 .mani th button:hover{color:var(--amber2)}
@@ -322,6 +349,7 @@ table.mani{width:100%;border-collapse:collapse;font-size:12px;min-width:660px}
 .mani .pay{color:var(--amber2);font-weight:600}
 .mani .fin{color:var(--win-deep);font-weight:600}
 .mani .dur span{background:var(--surface3);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:600;color:var(--ink2)}
+.mani .brkchip{display:inline-block;margin-left:6px;font-size:8px;font-weight:600;letter-spacing:.06em;color:#FFF6EC;background:var(--brk);border-radius:4px;padding:1.5px 5px;vertical-align:1px}
 .mani .tl{color:var(--ink2)}
 .mani .stt{display:inline-flex;align-items:center;gap:6px;font-size:10px}
 .mani .stt .d{width:7px;height:7px;border-radius:50%}
@@ -335,6 +363,7 @@ table.mani{width:100%;border-collapse:collapse;font-size:12px;min-width:660px}
 .ins-t{display:flex;flex-direction:column;gap:10px}
 .ins-row{display:flex;align-items:center;gap:11px;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
 .ins-row.hl{background:linear-gradient(120deg,rgba(255,224,102,.32),var(--surface2));border-color:rgba(214,164,10,.45)}
+.ins-row.hlbrk{background:linear-gradient(120deg,rgba(216,154,99,.26),var(--surface2));border-color:rgba(176,112,60,.45)}
 .ins-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
 .ins-row .k{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .ins-row .v{font-family:var(--fm);font-size:14px;font-weight:600;margin-top:2px}
@@ -346,6 +375,7 @@ table.mani{width:100%;border-collapse:collapse;font-size:12px;min-width:660px}
 .ins-note{margin-top:14px;font-size:11px;line-height:1.6;color:var(--muted);border-top:1px dashed var(--line2);padding-top:12px}
 .ins-note b{color:var(--amber2)}
 .ins-note i{font-style:normal;color:var(--win-deep);font-weight:600;background:var(--win-tint);border-radius:4px;padding:0 4px}
+.ins-note u{text-decoration:none;color:var(--brk-deep);font-weight:600;background:var(--brk-tint);border-radius:4px;padding:0 4px}
 
 footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px;padding-top:16px;border-top:1px dashed var(--line2);font-family:var(--fm);font-size:9.5px;color:var(--dim)}
 
@@ -365,12 +395,12 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
 .dw-big small{font-size:12px;color:var(--muted);font-weight:400}
 .dw-cap{font-size:10.5px;color:var(--muted);margin:4px 0 14px}
 .dw-cap b{color:var(--ink2)}
-/* finish-loading card — soft bright yellow */
 .dw-eta{background:linear-gradient(150deg,rgba(255,224,102,.4),var(--surface2));border:1px solid rgba(214,164,10,.45);border-radius:13px;padding:13px 14px;margin-bottom:14px;position:relative;overflow:hidden}
 .dw-eta::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--win2),var(--win))}
-.dw-eta-h{display:flex;align-items:center;gap:7px;font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--win-deep);margin-bottom:9px}
+.dw-eta-h{display:flex;align-items:center;gap:7px;font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--win-deep);margin-bottom:9px;flex-wrap:wrap}
 .dw-eta-h svg{flex:none}
 .dw-eta-h .tag{margin-left:auto;font-size:8.5px;letter-spacing:.06em;background:rgba(245,194,27,.3);border-radius:99px;padding:2px 7px;text-transform:none}
+.dw-eta-h .tag.brk{margin-left:0;background:var(--brk-tint);color:var(--brk-deep)}
 .dw-eta-main{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .dw-eta-fin .k{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .dw-eta-fin .v{font-family:var(--fm);font-size:27px;font-weight:600;color:var(--win-deep);line-height:1}
@@ -381,6 +411,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
 .dw-eta-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--win2),var(--win));transition:width .2s}
 .dw-eta-note{font-size:10.5px;line-height:1.55;color:var(--ink2)}
 .dw-eta-note b{color:var(--win-deep)}
+.dw-eta-note u{text-decoration:none;color:var(--brk-deep);font-weight:600}
 .field{margin-bottom:13px}
 .field .fl{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .step{display:flex;align-items:center;gap:8px}
@@ -409,11 +440,12 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
 .tooltip.show{opacity:1}
 .tooltip b{color:var(--gold)}
 .tooltip em{font-style:normal;color:var(--win2)}
+.tooltip u{text-decoration:none;color:var(--brk2)}
 
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.8,.25,1),transform .7s cubic-bezier(.2,.8,.25,1)}
 .js .rv.in{opacity:1;transform:none}
 
-@media (max-width:1240px){.mani .col-dur{display:none}table.mani{min-width:580px}}
+@media (max-width:1240px){.mani .col-dur{display:none}table.mani{min-width:600px}}
 @media (max-width:1100px){.lower{grid-template-columns:1fr}.hero{grid-template-columns:1fr;gap:20px}}
 @media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.nav{display:none}}
 @media (max-width:760px){
@@ -445,7 +477,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
     <a href="#manifest" data-target="manifest">Manifest</a>
   </nav>
   <div class="top-actions">
-    <span class="badge">SHIFT <b>13:00 → 05:00</b> · WINDOW <span class="w">17:00 → 03:00</span></span>
+    <span class="badge">SHIFT <b>13:00 → 05:00</b> · <span class="w">17:00 → 02:00</span> · <span class="k">ISHOMA 18–19</span></span>
     <button class="btn btn-ghost" id="resetBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset plan</button>
     <button class="btn btn-pri" id="exportBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Export CSV</button>
   </div>
@@ -457,20 +489,20 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
       <div class="eyebrow rv">Truck slot plan · bagging line dispatch</div>
       <h1 class="rv" style="transition-delay:.06s">Every bold box is a <em>truck</em>.<br>Every hour is a slot.</h1>
       <p class="lede rv" style="transition-delay:.12s">The loading sheet rebuilt as a live slot board: <b>15 trucks</b> across lines 1–3 carry
-        <b>607 t</b> of soybeans out of the yard between 15:00 and 03:00. Each box now shows its payload and
-        <b>loading duration in hours</b> — start to finish. The <span class="m">17:00 → 03:00 window</span> is shaded
-        soft bright yellow across the timeline, lanes and chart. Open any truck for its finish clock and hours remaining.</p>
+        <b>607 t</b> of soybeans out of the yard between 15:00 and 03:00. Each box shows its payload and
+        <b>loading duration in hours</b>. The <span class="m">17:00 → 02:00 window</span> is shaded soft bright yellow,
+        and the <span class="k">ISHOMA break · 18:00 → 19:00</span> is hatched across the timeline, lanes and chart.</p>
       <div class="chips rv" style="transition-delay:.18s">
         <span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 16h11V7H2zM13 10h5l3.4 3.4V16H13z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>15 trucks · 2 h each</span>
-        <span class="chip yl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 12h16"/></svg>Window 17:00–03:00 · 507 t</span>
+        <span class="chip yl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 12h16"/></svg>Window 17:00–02:00 · 470 t</span>
+        <span class="chip brk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9h2.5a2.5 2.5 0 0 1 0 5H17M6 3v2M10 3v2M14 3v2"/></svg>ISHOMA 18:00–19:00</span>
         <span class="chip cy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/></svg>Peak 55.5 t/h · 19:00–01:00</span>
-        <span class="chip vi"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Lines 4–6 idle</span>
       </div>
     </div>
     <div class="convoy rv" style="transition-delay:.15s" aria-hidden="true">
       <div class="convoy-h"><b>Yard cam · dispatch lane</b><span id="convoyCount">15 rigs queued</span></div>
       <div class="road">
-        <span class="win"></span>
+        <span class="win"></span><span class="brk"></span>
         <svg class="rig r1" width="64" height="34" viewBox="0 0 64 34"><path d="M2 22h34V6H2zM36 12h14l9 8v2H36z" fill="#D98E0B"/><path d="M5 9h26M5 13h26M5 17h26" stroke="#FBF8EF" stroke-width="1.4"/><circle cx="12" cy="26" r="4.4" fill="#242B20"/><circle cx="12" cy="26" r="1.8" fill="#FBF8EF"/><circle cx="46" cy="26" r="4.4" fill="#242B20"/><circle cx="46" cy="26" r="1.8" fill="#FBF8EF"/><rect x="56" y="14" width="3" height="3" fill="#8A5A06"/></svg>
         <svg class="rig r2" width="64" height="34" viewBox="0 0 64 34"><path d="M2 22h34V6H2zM36 12h14l9 8v2H36z" fill="#2E86AB"/><path d="M5 9h26M5 13h26M5 17h26" stroke="#FBF8EF" stroke-width="1.4"/><circle cx="12" cy="26" r="4.4" fill="#242B20"/><circle cx="12" cy="26" r="1.8" fill="#FBF8EF"/><circle cx="46" cy="26" r="4.4" fill="#242B20"/><circle cx="46" cy="26" r="1.8" fill="#FBF8EF"/></svg>
         <svg class="rig r3" width="64" height="34" viewBox="0 0 64 34"><path d="M2 22h34V6H2zM36 12h14l9 8v2H36z" fill="#9A6BC0"/><path d="M5 9h26M5 13h26M5 17h26" stroke="#FBF8EF" stroke-width="1.4"/><circle cx="12" cy="26" r="4.4" fill="#242B20"/><circle cx="12" cy="26" r="1.8" fill="#FBF8EF"/><circle cx="46" cy="26" r="4.4" fill="#242B20"/><circle cx="46" cy="26" r="1.8" fill="#FBF8EF"/></svg>
@@ -496,9 +528,9 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
       <div class="kpi-s"><span class="pill gr" id="kPeakWin">19:00 – 01:00</span></div>
     </div>
     <div class="kpi rv" style="--kc:linear-gradient(90deg,var(--win2),var(--win));--kct:rgba(245,194,27,.22);--kcd:var(--win-deep);transition-delay:.15s">
-      <div class="kpi-h"><span class="kpi-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 12h16"/></svg></span><span>17:00–03:00 window</span></div>
-      <div class="kpi-v"><span id="kWindowT">507</span><span class="u">t</span></div>
-      <div class="kpi-s"><span class="pill yl" id="kWindowPct">84% of plan</span><span id="kWindowH">10 h span</span></div>
+      <div class="kpi-h"><span class="kpi-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 12h16"/></svg></span><span>17:00–02:00 window</span></div>
+      <div class="kpi-v"><span id="kWindowT">470</span><span class="u">t</span></div>
+      <div class="kpi-s"><span class="pill yl" id="kWindowPct">77% of plan</span><span class="pill brk" id="kBreak">ISHOMA 50 t</span></div>
     </div>
   </div>
 
@@ -537,7 +569,8 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
           <button data-cm="bars" class="on">Bars</button><button data-cm="area">Area</button>
         </div>
         <button class="tgl" id="cumTgl" aria-pressed="false"><span class="d"></span>Cumulative</button>
-        <button class="tgl win on" id="winTgl" aria-pressed="true"><span class="d"></span>17:00–03:00</button>
+        <button class="tgl win on" id="winTgl" aria-pressed="true"><span class="d"></span>17:00–02:00</button>
+        <button class="tgl brk on" id="brkTgl" aria-pressed="true"><span class="d"></span>ISHOMA</button>
         <button class="tgl add" id="addTgl" aria-pressed="false"><span class="d"></span>Add truck</button>
         <span class="mini-sel">rate
           <select id="newRate" aria-label="New truck rate"><option value="25">25 t/h</option><option value="18.5" selected>18.5 t/h</option><option value="12.5">12.5 t/h</option></select>
@@ -547,7 +580,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
         </span>
         <span class="tb-sp"></span>
         <button class="btn btn-ghost" id="undoBtn" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
-        <span class="hintline" id="hintLine">Drag a truck to move it · click a box for its <i>finish time &amp; hours left</i> · <b>Add truck</b> then click any free slot.</span>
+        <span class="hintline" id="hintLine">Drag a truck to move it · click a box for its <i>finish time &amp; hours left</i> · <u>ISHOMA 18:00–19:00</u> is hatched · <b>Add truck</b> then click any free slot.</span>
       </div>
 
       <div class="board-scroll" id="boardScroll">
@@ -556,12 +589,17 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
             <div class="rlab">Key window</div>
             <div class="rtrack"><div class="rband" id="rband"></div></div>
           </div>
+          <div class="row ribbon breakrow" id="brkRibbon">
+            <div class="rlab">Break</div>
+            <div class="rtrack"><div class="rband brk" id="brkband">ISHOMA</div><div class="brk-note" id="brkNote"></div></div>
+          </div>
           <div class="row head" id="headRow"><div class="hlab">Line / MBU</div></div>
           <div class="row chart-row">
             <div class="clab"><b>Total tonnage</b><span>t per time slot</span><span class="pk" id="peakTag">peak 55.5 t/h</span></div>
             <div class="chartlane" id="chartLane"><svg class="chartsvg" id="chartSvg"></svg></div>
           </div>
           <div class="band" id="band"></div>
+          <div class="band breakband" id="brkBand"></div>
           <div class="colhl" id="colHl"></div>
           <div class="cursor" id="cursor"><span class="ct" id="cursorTx">13:00</span></div>
           <div class="emptyboard" id="emptyBoard">
@@ -574,7 +612,8 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
 
       <div class="chartlegend">
         <span><i style="background:linear-gradient(180deg,#F2B33D,#C77E0A)"></i>slot tonnage (t/h)</span>
-        <span><i style="background:linear-gradient(180deg,var(--win3),#F0BE1E)"></i>17:00–03:00 window</span>
+        <span><i style="background:linear-gradient(180deg,var(--win3),#F0BE1E)"></i>17:00–02:00 window</span>
+        <span><i class="hatch"></i>ISHOMA 18:00–19:00</span>
         <span><i class="ring"></i>peak slots (ringed)</span>
         <span><i style="background:var(--cyan)"></i>cumulative (t)</span>
         <span><i style="background:var(--line2)"></i>idle slot</span>
@@ -608,7 +647,9 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
       <div class="ins">
         <div class="ins-t">
           <div class="ins-row hl"><span class="ins-ic" style="background:rgba(245,194,27,.26);color:var(--win-deep)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 12h16"/></svg></span>
-            <div><div class="k">17:00 → 03:00 window</div><div class="v" id="insWindow">507 t <small>· 84% of plan · 10 h</small></div></div></div>
+            <div><div class="k">17:00 → 02:00 window</div><div class="v" id="insWindow">470 t <small>· 77% of plan · 9 h</small></div></div></div>
+          <div class="ins-row hlbrk"><span class="ins-ic" style="background:var(--brk-tint);color:var(--brk-deep)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9h2.5a2.5 2.5 0 0 1 0 5H17M6 3v2M10 3v2M14 3v2"/></svg></span>
+            <div><div class="k">ISHOMA · 18:00 → 19:00</div><div class="v" id="insBreak">50 t scheduled <small>· 2 trucks crossing</small></div></div></div>
           <div class="ins-row"><span class="ins-ic" style="background:rgba(233,162,27,.14);color:var(--amber2)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
             <div><div class="k">Peak window</div><div class="v" id="insPeak">55.5 t/h <small>· 19:00–01:00</small></div></div></div>
           <div class="ins-row"><span class="ins-ic" style="background:rgba(31,110,140,.12);color:var(--cyan-deep)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
@@ -621,14 +662,15 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
         <p class="ins-note">Reading the sheet: a <b>25</b> cell means 25 t loaded on that line during that hour.
           A bold box spanning two slots is one truck taking <b>50 t</b> over <b>2 h</b>; the 18.5 boxes take <b>37 t</b>, also 2 h.
           Column sums reproduce the sheet's Total Tonage row exactly: 50 → 55.5 → 37 → 0.
-          The <i>soft yellow band</i> marks the 17:00–03:00 dispatch window.</p>
+          The <i>soft yellow band</i> marks 17:00–02:00; the <u>coffee hatch</u> marks ISHOMA (rest · prayer · meal) at 18:00–19:00.
+          Line 6 belongs to <b>MBU 3</b>.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <span>LOAD-OUT BOARD · soybean flat storage &amp; bagging · slot board rebuilt from the loading sheet</span>
-    <span>13:00 → 05:00 · 17 slots · window 17:00 → 03:00 · figures in metric tons</span>
+    <span>13:00 → 05:00 · window 17:00 → 02:00 · ISHOMA 18:00 → 19:00 · metric tons</span>
   </footer>
 </main>
 
@@ -652,7 +694,8 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
 'use strict';
 /* ================= MODEL ================= */
 const HOURS=17, START=13, LW=148;
-const WIN_A=4, WIN_B=14;            /* index 4 = 17:00 · index 14 = 03:00 (exclusive end) → 10 h */
+const WIN_A=4, WIN_B=13;            /* 17:00 → 02:00 (exclusive end) = 9 h */
+const BRK_A=5, BRK_B=6;             /* ISHOMA 18:00 → 19:00 = 1 h */
 const LINES=[
   {id:'L1',mbu:1,name:'Line 1'},{id:'L2',mbu:1,name:'Line 2'},
   {id:'L3',mbu:2,name:'Line 3'},{id:'L4',mbu:2,name:'Line 4'},
@@ -671,7 +714,7 @@ function seed(){
   [[6,18.5],[8,18.5],[10,18.5]].forEach(([s,r])=>t.push(mk('L3',s,2,r)));
   return t;
 }
-const state={trucks:seed(),filter:'all',query:'',chart:'bars',cum:false,add:false,win:true,newRate:18.5,newLen:2,
+const state={trucks:seed(),filter:'all',query:'',chart:'bars',cum:false,add:false,win:true,brk:true,newRate:18.5,newLen:2,
   t:0,playing:false,speed:1,sort:{key:'start',dir:1},sel:null};
 let undoStack=[], colW=62, toastTimer=null, raf=null, lastTs=0, endedToast=false;
 
@@ -687,6 +730,8 @@ const statusOf=(tr,t)=>t>=tr.start+tr.len?'done':(t>tr.start?'active':'queued');
 const overlaps=(line,start,len,except)=>state.trucks.some(o=>o.id!==except&&o.line===line&&start<o.start+o.len&&start+len>o.start);
 const clockStr=t=>{const h=(START+Math.floor(t))%24,m=Math.floor((t%1)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');};
 const inWin=i=>i>=WIN_A&&i<WIN_B;
+const inBrk=i=>i>=BRK_A&&i<BRK_B;
+const crossesBreak=tr=>tr.start<BRK_B&&tr.start+tr.len>BRK_A;
 function durStr(h){
   if(h<=0.0005)return '0 h';
   const total=Math.round(h*60), hh=Math.floor(total/60), mm=total%60;
@@ -698,6 +743,7 @@ function leftText(tr,t){
   if(st==='active')return durStr(tr.start+tr.len-t);
   return 'in '+durStr(tr.start-t);
 }
+const CUP='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9h2.5a2.5 2.5 0 0 1 0 5H17"/></svg>';
 
 /* ================= BOARD BUILD ================= */
 function buildBoard(){
@@ -705,8 +751,8 @@ function buildBoard(){
   for(let i=0;i<HOURS;i++){
     const h=(START+i)%24, night=h>=18||h<6;
     const c=document.createElement('div');
-    c.className='hcell'+(night?' night':'')+(h===0?' mid':'')+(inWin(i)?' win':'');
-    c.innerHTML=slotLabel(i)+(h===0?'<small>MIDNIGHT</small>':(i===0?'<small></small>':(i===WIN_A?'<small>WINDOW IN</small>':(i===WIN_B?'<small>WINDOW END</small>':''))));
+    c.className='hcell'+(night?' night':'')+(h===0?' mid':'')+(inWin(i)?' win':'')+(inBrk(i)?' break':'');
+    c.innerHTML=slotLabel(i)+(inBrk(i)?'<small>ISHOMA</small>':(h===0?'<small>MIDNIGHT</small>':(i===0?'<small>SHIFT START</small>':(i===WIN_A?'<small>WINDOW IN</small>':(i===WIN_B?'<small>WINDOW END</small>':'')))));
     head.appendChild(c);
   }
   const chartRow=document.querySelector('.chart-row');
@@ -725,17 +771,33 @@ function buildBoard(){
   }
 }
 
-/* ================= WINDOW BAND ================= */
+/* ================= BANDS / RIBBONS ================= */
 function renderWindow(){
   const grid=$('#grid'), W=grid.clientWidth, cw=(W-LW)/HOURS;
   const band=$('#band');
   band.style.left=(LW+WIN_A*cw)+'px';
   band.style.width=((WIN_B-WIN_A)*cw)+'px';
+  const bb=$('#brkBand');
+  bb.style.left=(LW+BRK_A*cw)+'px';
+  bb.style.width=((BRK_B-BRK_A)*cw)+'px';
   const rb=$('#rband');
   rb.style.left=(WIN_A/HOURS*100)+'%';
   rb.style.width=((WIN_B-WIN_A)/HOURS*100)+'%';
+  const kb=$('#brkband');
+  kb.style.left=(BRK_A/HOURS*100)+'%';
+  kb.style.width=((BRK_B-BRK_A)/HOURS*100)+'%';
+  $('#brkNote').style.left=(BRK_B/HOURS*100)+'%';
   const tot=totals(), wt=tot.slice(WIN_A,WIN_B).reduce((a,v)=>a+v,0), total=planTotal();
-  rb.innerHTML='17:00 → 03:00 <b>· '+fmtT(wt)+' t · '+(total?Math.round(wt/total*100):0)+'% of plan · '+(WIN_B-WIN_A)+' h</b>';
+  const bt=tot.slice(BRK_A,BRK_B).reduce((a,v)=>a+v,0);
+  const crossing=filtered().filter(crossesBreak).length;
+  rb.innerHTML='17:00 → 02:00 <b>· '+fmtT(wt)+' t · '+(total?Math.round(wt/total*100):0)+'% of plan · '+(WIN_B-WIN_A)+' h</b>';
+  $('#brkNote').innerHTML='18:00 → 19:00 · rest · prayer · meal &nbsp;·&nbsp; '+fmtT(bt)+' t scheduled · '+crossing+' truck'+(crossing===1?'':'s')+' crossing';
+  const laneRow=document.querySelector('.lane-row');
+  if(laneRow){
+    const top=laneRow.offsetTop;
+    $('#colHl').style.top=top+'px';
+    $('#emptyBoard').style.top=top+'px';
+  }
 }
 
 /* ================= RENDER ================= */
@@ -749,11 +811,11 @@ function renderTrucks(){
     el.style.setProperty('--tc',MBU_C[l.mbu]);
     el.style.left='calc('+(tr.start/HOURS*100)+'% + 3px)';
     el.style.width='calc('+(tr.len/HOURS*100)+'% - 6px)';
-    el.title='Loading duration '+tr.len+' h · '+slotLabel(tr.start)+' → '+slotLabel(tr.start+tr.len);
-    el.setAttribute('aria-label',tr.id+', '+l.name+', loading '+tr.len+' hours from '+slotLabel(tr.start)+' to '+slotLabel(tr.start+tr.len)+', '+fmtT(pay(tr))+' tons. Open details.');
+    el.title='Loading duration '+tr.len+' h · '+slotLabel(tr.start)+' → '+slotLabel(tr.start+tr.len)+(crossesBreak(tr)?' · crosses ISHOMA 18:00–19:00':'');
+    el.setAttribute('aria-label',tr.id+', '+l.name+', loading '+tr.len+' hours from '+slotLabel(tr.start)+' to '+slotLabel(tr.start+tr.len)+', '+fmtT(pay(tr))+' tons'+(crossesBreak(tr)?', crosses ISHOMA break':'')+'. Open details.');
     el.innerHTML='<span class="prog"></span>'
       +'<span class="tic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h11V7H2zM13 10h5l3.4 3.4V16H13z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></span>'
-      +'<span class="tx"><span class="tid">'+tr.id+' <span class="st"></span></span>'
+      +'<span class="tx"><span class="tid">'+tr.id+' <span class="st"></span>'+(crossesBreak(tr)?'<span class="brkic" title="Crosses ISHOMA">'+CUP+'</span>':'')+'</span>'
       +'<span class="tpay">'+fmtT(pay(tr))+' t<small>'+tr.len+' h</small></span></span>';
     if(q&&!(tr.id.toLowerCase().includes(q)||l.name.toLowerCase().includes(q)||('mbu '+l.mbu).includes(q)))el.classList.add('searchdim');
     lane.appendChild(el);
@@ -778,6 +840,7 @@ function renderChart(){
     const hPct=v/max*100;
     c.classList.toggle('zero',v===0);
     c.classList.toggle('win',state.win&&inWin(i)&&v>0);
+    c.classList.toggle('break',state.brk&&inBrk(i)&&v>0);
     c.classList.toggle('peak',v===peak&&v>0);
     if(state.chart==='bars'){
       bar.style.height=Math.max(v===0?2:6,hPct)+'%';
@@ -809,6 +872,12 @@ function drawChartSvg(tot,max,total){
       s+='<line x1="'+(i*cw)+'" y1="0" x2="'+(i*cw)+'" y2="'+H+'" stroke="rgba(214,164,10,.65)" stroke-width="1.5" stroke-dasharray="4 4"/>';
     });
   }
+  if(state.brk){
+    [BRK_A,BRK_B].forEach(i=>{
+      s+='<line x1="'+(i*cw)+'" y1="0" x2="'+(i*cw)+'" y2="'+H+'" stroke="rgba(176,112,60,.75)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    });
+    s+='<text x="'+((BRK_A+0.5)*cw)+'" y="10" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" font-weight="600" fill="#7C4A22">ISHOMA</text>';
+  }
   s+='<line x1="'+(11*cw)+'" y1="0" x2="'+(11*cw)+'" y2="'+H+'" stroke="rgba(31,110,140,.45)" stroke-dasharray="4 4"/>';
   if(state.chart==='area'){
     let d='M0,'+y(tot[0]);
@@ -819,7 +888,7 @@ function drawChartSvg(tot,max,total){
     s+='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(233,162,27,.4)"/><stop offset="1" stop-color="rgba(233,162,27,.04)"/></linearGradient></defs>'
      +'<path d="'+d+'" fill="url(#ag)"/><path d="'+line+'" fill="none" stroke="#C77E0A" stroke-width="2" stroke-linejoin="round"/>';
     for(let i=0;i<HOURS;i++){
-      const col=tot[i]===0?'#A5A28A':(state.win&&inWin(i)?'#8A6A06':'#8A5A06');
+      const col=tot[i]===0?'#A5A28A':(state.brk&&inBrk(i)?'#7C4A22':(state.win&&inWin(i)?'#8A6A06':'#8A5A06'));
       s+='<text x="'+(i*cw+cw/2)+'" y="'+(y(tot[i])-6)+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="'+col+'">'+fmtT(tot[i])+'</text>';
     }
   }
@@ -847,7 +916,7 @@ function renderManifest(){
     return '<tr class="mrow'+(state.sel===t.id?' sel':'')+'" data-id="'+t.id+'">'
       +'<td class="tid">'+nm+'</td>'
       +'<td><span class="mbu m'+l.mbu+'" style="font-size:8px;padding:2px 5px">M'+l.mbu+'</span> '+l.name.replace('Line ','L')+'</td>'
-      +'<td>'+slotLabel(t.start)+'–'+slotLabel(t.start+t.len)+'</td>'
+      +'<td>'+slotLabel(t.start)+'–'+slotLabel(t.start+t.len)+(crossesBreak(t)?'<span class="brkchip">ISHOMA</span>':'')+'</td>'
       +'<td class="col-dur dur"><span>'+t.len+' h</span></td>'
       +'<td class="fin">'+slotLabel(t.start+t.len)+'</td>'
       +'<td class="tl">'+leftText(t,state.t)+'</td>'
@@ -869,6 +938,8 @@ function renderKpis(){
   const night=tot.slice(11).reduce((a,v)=>a+v,0);
   const wt=tot.slice(WIN_A,WIN_B).reduce((a,v)=>a+v,0);
   const wp=total?Math.round(wt/total*100):0;
+  const bt=tot.slice(BRK_A,BRK_B).reduce((a,v)=>a+v,0);
+  const crossing=list.filter(crossesBreak);
   const idle=LINES.filter(l=>(state.filter==='all'||l.mbu===+state.filter)&&!state.trucks.some(t=>t.line===l.id)).map(l=>l.name.replace('Line ',''));
   $('#kTotal').textContent=fmtT(total);
   $('#kTrucks').textContent=list.length;
@@ -877,10 +948,11 @@ function renderKpis(){
   $('#kPeakWin').textContent=win;
   $('#kWindowT').textContent=fmtT(wt);
   $('#kWindowPct').textContent=wp+'% of plan';
-  $('#kWindowH').textContent=(WIN_B-WIN_A)+' h span';
+  $('#kBreak').textContent='ISHOMA '+fmtT(bt)+' t';
   $('#kFilterNote').textContent=state.filter==='all'?'all MBUs':'MBU '+state.filter+' only';
   $('#loadedMax').textContent=fmtT(total);
   $('#insWindow').innerHTML=fmtT(wt)+' t <small>· '+wp+'% of plan · '+(WIN_B-WIN_A)+' h · '+fmtT(wt/(WIN_B-WIN_A))+' t/h avg</small>';
+  $('#insBreak').innerHTML=fmtT(bt)+' t scheduled <small>· '+crossing.length+' truck'+(crossing.length===1?'':'s')+' crossing'+(crossing.length?' · '+crossing.map(t=>t.id).join(', '):'')+'</small>';
   $('#insPeak').innerHTML=fmtT(peak)+' t/h <small>· '+win+' · '+tot.filter(v=>v===peak&&v>0).length+' slots</small>';
   $('#insNight').innerHTML=fmtT(night)+' t <small>· '+(total?Math.round(night/total*100):0)+'% of the plan</small>';
   $('#insIdle').innerHTML=(idle.length?'Lines '+idle.join(', '):'none')+' <small>· '+(idle.length?'open for dispatch':'fully booked')+'</small>';
@@ -906,7 +978,8 @@ function paintTime(){
   $('#kLoadedPill').textContent=fmtT(loaded)+' t loaded';
   const done=filtered().filter(tr=>t>=tr.start+tr.len).length;
   $('#kDone').textContent=done+' dispatched';
-  $('#convoyStatus').textContent=state.playing?'dispatching…':(t>=HOURS?'shift complete':'yard open');
+  const onBreak=t>=BRK_A&&t<BRK_B;
+  $('#convoyStatus').textContent=state.playing?(onBreak?'ISHOMA break':'dispatching…'):(t>=HOURS?'shift complete':(onBreak?'ISHOMA break':'yard open'));
   document.querySelectorAll('.truck').forEach(el=>{
     const tr=state.trucks.find(x=>x.id===el.dataset.id); if(!tr)return;
     const st=statusOf(tr,t);
@@ -965,7 +1038,7 @@ function addTruck(line,start){
   if(overlaps(line,start,len)){toast('Slot conflict on '+lineOf(line).name,{err:true});return;}
   snapshot();
   const tr=mk(line,start,len,rate); state.trucks.push(tr);
-  renderAll(); toast(tr.id+' placed · '+fmtT(pay(tr))+' t · '+len+' h · finishes '+slotLabel(start+len),{undo:true});
+  renderAll(); toast(tr.id+' placed · '+fmtT(pay(tr))+' t · '+len+' h · finishes '+slotLabel(start+len)+(crossesBreak(tr)?' · crosses ISHOMA':''),{undo:true});
 }
 function deleteTruck(id){
   const tr=state.trucks.find(t=>t.id===id); if(!tr)return;
@@ -1003,20 +1076,21 @@ function renderDrawer(){
   const mb=$('#dwMbu'); mb.textContent='MBU '+l.mbu; mb.className='mbu m'+l.mbu;
   $('#dwTitle').textContent=tr.id;
   $('#dwSub').textContent=l.name+' · '+slotLabel(tr.start)+' → '+slotLabel(tr.start+tr.len);
-  const finInWin=inWin(tr.start+tr.len-1);
+  const finInWin=inWin(tr.start+tr.len-1), brk=crossesBreak(tr);
   $('#dwBody').innerHTML=
     '<div class="dw-big">'+fmtT(pay(tr))+' <small>t payload</small></div>'
     +'<div class="dw-cap">Loading <b>'+slotLabel(tr.start)+' → '+slotLabel(tr.start+tr.len)+'</b> · <b>'+tr.len+' h</b> from start to finish</div>'
-    /* ---- finish-loading information ---- */
     +'<div class="dw-eta">'
       +'<div class="dw-eta-h"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'
-      +'Finish loading<span class="tag">'+(finInWin?'inside 17:00–03:00':'outside window')+'</span></div>'
+      +'Finish loading<span class="tag">'+(finInWin?'inside 17:00–02:00':'outside window')+'</span>'
+      +(brk?'<span class="tag brk">crosses ISHOMA</span>':'')+'</div>'
       +'<div class="dw-eta-main">'
         +'<div class="dw-eta-fin"><div class="k">Truck complete at</div><div class="v">'+slotLabel(tr.start+tr.len)+'</div></div>'
         +'<div class="dw-eta-left"><div class="k">Hours to finish</div><div class="v" id="dwLeft">—</div></div>'
       +'</div>'
       +'<div class="dw-eta-bar"><i id="dwProg"></i></div>'
       +'<div class="dw-eta-note" id="dwEtaNote"></div>'
+      +(brk?'<div class="dw-eta-note" style="margin-top:6px"><u>ISHOMA 18:00–19:00</u> falls inside this truck\'s loading window — '+fmtT(tr.rate)+' t of its payload sits in the break slot.</div>':'')
     +'</div>'
     +'<div class="field"><div class="fl">Loading duration (hours)</div><div class="step">'
     +'<button data-a="len-" aria-label="Shorten">−</button><span class="val">'+tr.len+' h</span><button data-a="len+" aria-label="Lengthen">+</button></div></div>'
@@ -1156,20 +1230,21 @@ function toast(msg,opt={}){
 }
 function exportCSV(){
   const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
-  const lines=[['Truck','MBU','Line','Start','Finishes','Duration h','Rate t/h','Payload t','Hours left at '+clockStr(state.t),'In 17:00-03:00 window'].map(q).join(',')];
+  const lines=[['Truck','MBU','Line','Start','Finishes','Duration h','Rate t/h','Payload t','Hours left at '+clockStr(state.t),'In 17:00-02:00 window','Crosses ISHOMA 18-19'].map(q).join(',')];
   filtered().slice().sort((a,b)=>a.start-b.start||a.line.localeCompare(b.line)).forEach(t=>{
     const l=lineOf(t.line);
-    lines.push([t.id,l.mbu,l.name,slotLabel(t.start),slotLabel(t.start+t.len),t.len,t.rate,pay(t),leftText(t,state.t),inWin(t.start+t.len-1)?'yes':'no'].map(q).join(','));
+    lines.push([t.id,l.mbu,l.name,slotLabel(t.start),slotLabel(t.start+t.len),t.len,t.rate,pay(t),leftText(t,state.t),inWin(t.start+t.len-1)?'yes':'no',crossesBreak(t)?'yes':'no'].map(q).join(','));
   });
   lines.push('');
   lines.push(['Time slot',...Array.from({length:HOURS},(_,i)=>slotLabel(i))].map(q).join(','));
   lines.push(['Total tonnage (t)',...totals().map(fmtT)].map(q).join(','));
-  lines.push(['17:00-03:00 window',...Array.from({length:HOURS},(_,i)=>inWin(i)?'yes':'no')].map(q).join(','));
+  lines.push(['17:00-02:00 window',...Array.from({length:HOURS},(_,i)=>inWin(i)?'yes':'no')].map(q).join(','));
+  lines.push(['ISHOMA break',...Array.from({length:HOURS},(_,i)=>inBrk(i)?'yes':'no')].map(q).join(','));
   const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='truck-slot-plan-1300-0500.csv';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  toast('Exported '+filtered().length+' trucks · durations, finish times + slot totals');
+  toast('Exported '+filtered().length+' trucks · window + ISHOMA flags + slot totals');
 }
 
 /* ================= INIT ================= */
@@ -1209,9 +1284,15 @@ function init(){
     grid.classList.toggle('no-window',!state.win);
     renderChart(); renderWindow(); paintTime();
   });
+  $('#brkTgl').addEventListener('click',function(){
+    state.brk=!state.brk;
+    this.classList.toggle('on',state.brk); this.setAttribute('aria-pressed',state.brk);
+    grid.classList.toggle('no-break',!state.brk);
+    renderChart(); renderWindow(); paintTime();
+  });
   $('#addTgl').addEventListener('click',function(){
     state.add=!state.add;this.classList.toggle('on',state.add);this.setAttribute('aria-pressed',state.add);
-    $('#hintLine').innerHTML=state.add?'<b>Placement armed:</b> click a free slot on any line · ghost shows duration &amp; finish clock · Esc to cancel.':'Drag a truck to move it · click a box for its <i>finish time &amp; hours left</i> · <b>Add truck</b> then click any free slot.';
+    $('#hintLine').innerHTML=state.add?'<b>Placement armed:</b> click a free slot on any line · ghost shows duration &amp; finish clock · Esc to cancel.':'Drag a truck to move it · click a box for its <i>finish time &amp; hours left</i> · <u>ISHOMA 18:00–19:00</u> is hatched · <b>Add truck</b> then click any free slot.';
     if(!state.add)clearGhost();
   });
   $('#newRate').addEventListener('change',e=>{state.newRate=+e.target.value;clearGhost();});
@@ -1239,12 +1320,13 @@ function init(){
     const tr=e.target.closest('.truck');
     if(tr){const t=state.trucks.find(x=>x.id===tr.dataset.id);if(t){showCol(t.start,t.len);
       tipShow('<b>'+t.id+'</b> · '+lineOf(t.line).name+'<br>'+slotLabel(t.start)+' → '+slotLabel(t.start+t.len)+' · '+fmtT(pay(t))+' t<br>'
-        +'<em>'+t.len+' h loading</em> · '+statusOf(t,state.t)+'<br><em>finishes '+slotLabel(t.start+t.len)+' · '+leftText(t,state.t)+' left</em>',e.clientX,e.clientY);}return;}
+        +'<em>'+t.len+' h loading</em> · '+statusOf(t,state.t)+'<br><em>finishes '+slotLabel(t.start+t.len)+' · '+leftText(t,state.t)+' left</em>'
+        +(crossesBreak(t)?'<br><u>crosses ISHOMA 18:00–19:00</u>':''),e.clientX,e.clientY);}return;}
     const bc=e.target.closest('.barcell');
     if(bc){const i=+bc.dataset.slot, tot=totals();
       const contributors=filtered().filter(t=>i>=t.start&&i<t.start+t.len);
       showCol(i,1);
-      tipShow('<b>'+slotLabel(i)+'</b> slot'+(inWin(i)?' <em>· window</em>':'')+'<br>total '+fmtT(tot[i])+' t/h<br>'+contributors.length+' truck'+(contributors.length===1?'':'s')+': '+(contributors.map(t=>t.id).join(', ')||'—'),e.clientX,e.clientY);}
+      tipShow('<b>'+slotLabel(i)+'</b> slot'+(inWin(i)?' <em>· window</em>':'')+(inBrk(i)?' <u>· ISHOMA</u>':'')+'<br>total '+fmtT(tot[i])+' t/h<br>'+contributors.length+' truck'+(contributors.length===1?'':'s')+': '+(contributors.map(t=>t.id).join(', ')||'—'),e.clientX,e.clientY);}
   });
   grid.addEventListener('mousemove',e=>{if(tip.classList.contains('show'))tipMove(e.clientX,e.clientY);});
   grid.addEventListener('mouseout',e=>{
