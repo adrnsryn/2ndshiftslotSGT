@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Load-Out Board — Truck Slots · Soybean Bagging</title>
+<title>Load-Out Board — 08:00 → 05:00 · Truck Slots · Soybean Bagging</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E5A38'/%3E%3Cpath d='M4 20h13v-8H4zM17 14h6l4 4v2h-10z' fill='%23E9A21B'/%3E%3Ccircle cx='9' cy='23' r='2.6' fill='%23F4EFE2'/%3E%3Ccircle cx='22' cy='23' r='2.6' fill='%23F4EFE2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,10 +20,13 @@
   --gold:#E8C15C;
   --m1:#D98E0B; --m2:#2E86AB; --m3:#9A6BC0;
   --m1d:#8A5A06; --m2d:#1F5E7A; --m3d:#6B4390;
-  /* soft bright yellow — 17:00 → 02:00 window */
+  /* soft bright green — day window 08:00 → 17:00 */
+  --day:#7ED957; --day2:#A8E86B; --day3:#B6EE84; --day-deep:#3E7A22; --day-ink:#1F3D10;
+  --day-tint:rgba(126,217,87,.2); --day-line:rgba(94,166,58,.6);
+  /* soft bright yellow — night window 17:00 → 02:00 */
   --win:#F5C21B; --win2:#FFE066; --win3:#FFE873; --win-deep:#8A6A06; --win-ink:#3A2E05;
   --win-tint:rgba(245,194,27,.17); --win-line:rgba(214,164,10,.6);
-  /* ISHOMA break — coffee hatch, 18:00 → 19:00 */
+  /* ISHOMA break — coffee hatch 18:00 → 19:00 */
   --brk:#B0703C; --brk2:#D89A63; --brk-deep:#7C4A22; --brk-tint:rgba(176,112,60,.16);
   --fd:'Space Grotesk',system-ui,sans-serif;
   --fu:'Inter',system-ui,sans-serif;
@@ -35,22 +37,22 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg0);color:var(--ink);font-family:var(--fu);font-size:14px;-webkit-font-smoothing:antialiased;min-height:100vh}
-::selection{background:var(--win2);color:var(--win-ink)}
+::selection{background:var(--day2);color:var(--day-ink)}
 *{scrollbar-width:thin;scrollbar-color:var(--line2) var(--bg1)}
-::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar{width:11px;height:11px}
 ::-webkit-scrollbar-track{background:var(--bg1);border-radius:8px}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--line2),#BFB492);border-radius:8px;border:2px solid var(--bg1)}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--amber2),var(--amber))}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--day-deep),var(--day))}
 ::-webkit-scrollbar-corner{background:var(--bg1)}
 button{font-family:inherit;cursor:pointer;color:inherit}
 input,select{font-family:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--amber2);outline-offset:2px;border-radius:6px}
-mark{background:var(--win2);color:var(--win-ink);border-radius:3px;padding:0 2px}
+mark{background:var(--day2);color:var(--day-ink);border-radius:3px;padding:0 2px}
 
 /* ---------- background ---------- */
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .bg i{position:absolute;border-radius:50%;filter:blur(80px);display:block}
-.bg .n1{width:720px;height:720px;left:-220px;top:-260px;background:radial-gradient(circle,rgba(47,123,79,.14),transparent 65%);animation:dr1 30s ease-in-out infinite alternate}
+.bg .n1{width:720px;height:720px;left:-220px;top:-260px;background:radial-gradient(circle,rgba(126,217,87,.2),transparent 65%);animation:dr1 30s ease-in-out infinite alternate}
 .bg .n2{width:640px;height:640px;right:-200px;top:12%;background:radial-gradient(circle,rgba(245,194,27,.18),transparent 65%);animation:dr2 36s ease-in-out infinite alternate}
 .bg .n3{width:900px;height:420px;left:12%;bottom:-260px;background:radial-gradient(ellipse,rgba(176,112,60,.1),transparent 65%);animation:dr1 42s ease-in-out infinite alternate-reverse}
 .bg .grain{position:absolute;inset:0;filter:none;border-radius:0;opacity:.05;
@@ -66,14 +68,15 @@ mark{background:var(--win2);color:var(--win-ink);border-radius:3px;padding:0 2px
   background:linear-gradient(140deg,#35875A,var(--green-deep));border:1px solid var(--green-deep);box-shadow:0 4px 12px -4px rgba(30,90,56,.4),inset 0 1px 0 rgba(255,255,255,.25)}
 .brand-tx b{display:block;font-family:var(--fd);font-size:14px;font-weight:700;letter-spacing:.04em;line-height:1.1}
 .brand-tx span{display:block;font-family:var(--fm);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.nav{display:flex;gap:2px;margin-left:20px}
+.nav{display:flex;gap:2px;margin-left:18px}
 .nav a{position:relative;padding:7px 12px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;transition:.18s}
 .nav a:hover{color:var(--ink);background:var(--surface2)}
-.nav a.active{color:var(--amber-deep);background:rgba(233,162,27,.12)}
-.nav a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--amber)}
+.nav a.active{color:var(--day-deep);background:var(--day-tint)}
+.nav a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--day),var(--win))}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
-.badge{font-family:var(--fm);font-size:10.5px;letter-spacing:.06em;color:var(--ink2);border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.badge{font-family:var(--fm);font-size:10px;letter-spacing:.04em;color:var(--ink2);border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:5px 11px;white-space:nowrap}
 .badge b{color:var(--amber2)}
+.badge .d{color:var(--day-deep);background:var(--day-tint);border-radius:5px;padding:1px 5px}
 .badge .w{color:var(--win-deep);background:var(--win-tint);border-radius:5px;padding:1px 5px}
 .badge .k{color:var(--brk-deep);background:var(--brk-tint);border-radius:5px;padding:1px 5px}
 .btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;font-size:12.5px;font-weight:600;padding:8px 14px;border:1px solid transparent;transition:.18s;white-space:nowrap;background:none}
@@ -82,42 +85,45 @@ mark{background:var(--win2);color:var(--win-ink);border-radius:3px;padding:0 2px
 .btn-pri:hover{transform:translateY(-1px);box-shadow:0 8px 22px -6px rgba(233,162,27,.6)}
 .btn-pri:active{transform:none}
 .btn-ghost{background:var(--surface);border-color:var(--line2);color:var(--ink2)}
-.btn-ghost:hover{border-color:var(--amber2);color:var(--amber-deep);background:rgba(233,162,27,.08)}
+.btn-ghost:hover{border-color:var(--day-deep);color:var(--day-deep);background:var(--day-tint)}
 .btn-danger{background:rgba(194,69,58,.08);border-color:rgba(194,69,58,.4);color:var(--red-deep)}
 .btn-danger:hover{background:rgba(194,69,58,.16)}
 .btn[disabled]{opacity:.4;pointer-events:none}
 
-main{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:92px 22px 40px}
+main{position:relative;z-index:1;max-width:1460px;margin:0 auto;padding:92px 22px 40px}
 section{scroll-margin-top:74px}
 .eyebrow{display:flex;align-items:center;gap:9px;font-family:var(--fm);font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--green-deep)}
-.eyebrow::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--green),var(--amber) 45%,var(--win) 72%,var(--brk));border-radius:2px}
+.eyebrow::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--day),var(--win) 55%,var(--brk));border-radius:2px}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;margin-bottom:24px}
 .hero h1{font-family:var(--fd);font-weight:700;font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-.01em;margin:12px 0 12px}
 .hero h1 em{font-style:normal;color:var(--amber2);text-shadow:0 0 30px rgba(233,162,27,.3)}
-.lede{font-size:14.5px;line-height:1.7;color:var(--ink2);max-width:62ch}
+.lede{font-size:14.5px;line-height:1.7;color:var(--ink2);max-width:64ch}
 .lede b{color:var(--amber-deep)} .lede .c{color:var(--cyan-deep)}
+.lede .g{color:var(--day-deep);background:var(--day-tint);border-radius:5px;padding:1px 5px;font-weight:600}
 .lede .m{color:var(--win-deep);background:var(--win-tint);border-radius:5px;padding:1px 5px;font-weight:600}
 .lede .k{color:var(--brk-deep);background:var(--brk-tint);border-radius:5px;padding:1px 5px;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--fm);font-size:10.5px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 12px;box-shadow:var(--sh)}
-.chip svg{color:var(--amber2)} .chip.cy svg{color:var(--cyan)} .chip.vi svg{color:var(--violet)} .chip.yl svg{color:#C79A0A} .chip.brk svg{color:var(--brk)}
+.chip svg{color:var(--amber2)} .chip.cy svg{color:var(--cyan)} .chip.yl svg{color:#C79A0A} .chip.brk svg{color:var(--brk)} .chip.gr svg{color:var(--day-deep)}
+.chip.gr{background:linear-gradient(120deg,rgba(168,232,107,.4),var(--surface));border-color:rgba(94,166,58,.5)}
 .chip.yl{background:linear-gradient(120deg,rgba(255,224,102,.35),var(--surface));border-color:rgba(214,164,10,.45)}
 .chip.brk{background:linear-gradient(120deg,rgba(216,154,99,.28),var(--surface));border-color:rgba(176,112,60,.45)}
 /* convoy panel */
 .convoy{background:linear-gradient(170deg,var(--surface),var(--bg1));border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:16px 18px 12px;position:relative;overflow:hidden}
-.convoy::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--m1),var(--m2) 40%,var(--win) 68%,var(--brk) 86%,var(--m3))}
+.convoy::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--day),var(--win) 55%,var(--brk) 78%,var(--m3))}
 .convoy-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .convoy-h b{font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .convoy-h span{font-family:var(--fm);font-size:10px;color:var(--amber2)}
 .road{position:relative;height:74px;border-radius:10px;background:
   repeating-linear-gradient(90deg,transparent 0 26px,rgba(36,43,32,.2) 26px 40px) center/100% 2px no-repeat,
   linear-gradient(180deg,#F7F2E4,#EFE8D6);border:1px solid var(--line);overflow:hidden}
-.road .win{position:absolute;top:0;bottom:0;left:23.53%;width:52.94%;background:rgba(245,194,27,.2);border-left:1px dashed var(--win-line);border-right:1px dashed var(--win-line)}
-.road .brk{position:absolute;top:0;bottom:0;left:29.41%;width:5.88%;
+.road .day{position:absolute;top:0;bottom:0;left:0;width:42.86%;background:rgba(126,217,87,.22);border-right:1px dashed var(--day-line)}
+.road .win{position:absolute;top:0;bottom:0;left:42.86%;width:42.86%;background:rgba(245,194,27,.2);border-right:1px dashed var(--win-line)}
+.road .brk{position:absolute;top:0;bottom:0;left:47.62%;width:4.76%;
   background:repeating-linear-gradient(45deg,rgba(176,112,60,.3) 0 4px,rgba(176,112,60,.08) 4px 8px);border-left:1px dashed var(--brk);border-right:1px dashed var(--brk)}
-.road::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(180deg,transparent,rgba(245,194,27,.14))}
+.road::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(180deg,transparent,rgba(245,194,27,.12))}
 .rig{position:absolute;bottom:16px;left:-70px;animation:drive 9s linear infinite;filter:drop-shadow(0 5px 6px rgba(60,52,30,.25))}
 .rig.r2{animation-duration:12s;animation-delay:3.2s;transform:scale(.82)}
 .rig.r3{animation-duration:10.5s;animation-delay:6.1s;transform:scale(.9)}
@@ -126,21 +132,21 @@ section{scroll-margin-top:74px}
 .convoy-f b{color:var(--green-deep)}
 
 /* ---------- KPIs ---------- */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 30px}
-.kpi{position:relative;background:linear-gradient(170deg,var(--surface),var(--bg1));border:1px solid var(--line);border-radius:14px;padding:15px 17px;overflow:hidden;transition:.22s}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin:22px 0 30px}
+.kpi{position:relative;background:linear-gradient(170deg,var(--surface),var(--bg1));border:1px solid var(--line);border-radius:14px;padding:15px 16px;overflow:hidden;transition:.22s}
 .kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--kc,var(--amber))}
 .kpi:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:var(--sh)}
-.kpi-h{display:flex;align-items:center;gap:9px;margin-bottom:10px}
-.kpi-ic{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:var(--kct,rgba(233,162,27,.14));color:var(--kcd,var(--amber2));flex:none}
-.kpi-h span{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.kpi-v{font-family:var(--fm);font-size:23px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px;color:var(--ink)}
+.kpi-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.kpi-ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--kct,rgba(233,162,27,.14));color:var(--kcd,var(--amber2));flex:none}
+.kpi-h span{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi-v{font-family:var(--fm);font-size:22px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px;color:var(--ink)}
 .kpi-v .u{font-size:11px;color:var(--muted);font-weight:400}
-.kpi-s{margin-top:7px;font-size:11px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{font-family:var(--fm);font-size:10px;font-weight:600;border-radius:99px;padding:2.5px 8px}
+.kpi-s{margin-top:7px;font-size:10.5px;color:var(--muted);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.pill{font-family:var(--fm);font-size:9.5px;font-weight:600;border-radius:99px;padding:2.5px 8px}
 .pill.am{background:rgba(233,162,27,.16);color:var(--amber-deep)}
 .pill.cy{background:rgba(31,110,140,.12);color:var(--cyan-deep)}
-.pill.gr{background:rgba(47,123,79,.12);color:var(--green-deep)}
-.pill.vi{background:rgba(138,95,176,.12);color:var(--violet-deep)}
+.pill.gr{background:var(--day-tint);color:var(--day-deep)}
+.pill.dg{background:rgba(47,123,79,.12);color:var(--green-deep)}
 .pill.yl{background:rgba(245,194,27,.24);color:var(--win-deep)}
 .pill.brk{background:var(--brk-tint);color:var(--brk-deep)}
 
@@ -156,7 +162,8 @@ section{scroll-margin-top:74px}
 .clock{font-family:var(--fm);font-size:22px;font-weight:600;color:var(--amber2);min-width:86px;text-shadow:0 0 22px rgba(233,162,27,.25)}
 .clock small{display:block;font-size:9px;color:var(--muted);letter-spacing:.14em;font-weight:400}
 .scrub{flex:1;min-width:180px;display:flex;align-items:center;gap:10px}
-.scrub input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--amber) var(--p,0%),var(--line2) var(--p,0%));outline-offset:4px}
+.scrub input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:4px;
+  background:linear-gradient(90deg,var(--amber) var(--p,0%),var(--line2) var(--p,0%));outline-offset:4px}
 .scrub input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--amber2);border:2px solid var(--surface);box-shadow:0 0 10px rgba(233,162,27,.6);cursor:grab}
 .scrub input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--amber2);border:2px solid var(--surface);cursor:grab}
 .scrub .end{font-family:var(--fm);font-size:9.5px;color:var(--muted)}
@@ -167,54 +174,62 @@ section{scroll-margin-top:74px}
 .loaded{font-family:var(--fm);font-size:11px;color:var(--ink2);white-space:nowrap}
 .loaded b{color:var(--green-deep);font-size:14px}
 
-.toolbar{display:flex;align-items:center;gap:9px;padding:11px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:rgba(243,237,221,.6)}
-.fchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:600;color:var(--muted);transition:.15s}
+.toolbar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:rgba(243,237,221,.6)}
+.fchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:6px 11px;font-size:11.5px;font-weight:600;color:var(--muted);transition:.15s}
 .fchip .d{width:8px;height:8px;border-radius:50%;background:var(--dim)}
 .fchip:hover{color:var(--ink);border-color:var(--dim)}
 .fchip.on{color:var(--ink);border-color:var(--fc,var(--amber2));background:color-mix(in srgb,var(--fc,var(--amber)) 12%,transparent)}
 .fchip.on .d{background:var(--fc,var(--amber));box-shadow:0 0 8px var(--fc,var(--amber))}
-.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;width:180px;color:var(--muted);transition:.15s}
-.search:focus-within{border-color:var(--amber2);box-shadow:0 0 0 3px var(--amber-glow)}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;width:170px;color:var(--muted);transition:.15s}
+.search:focus-within{border-color:var(--day-deep);box-shadow:0 0 0 3px var(--day-tint)}
 .search input{border:0;background:none;font-size:12px;width:100%;outline:none;color:var(--ink)}
 .search input::placeholder{color:var(--dim)}
-.tgl{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:600;color:var(--muted);transition:.15s}
+.tgl{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:6px 11px;font-size:11.5px;font-weight:600;color:var(--muted);transition:.15s}
 .tgl .d{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:.15s}
 .tgl:hover{color:var(--ink2)}
 .tgl.on{border-color:var(--cyan);color:var(--cyan-deep);background:rgba(31,110,140,.08)}
 .tgl.on .d{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
 .tgl.add.on{border-color:var(--green);color:var(--green-deep);background:rgba(47,123,79,.1)}
 .tgl.add.on .d{background:var(--green);box-shadow:0 0 8px var(--green)}
+.tgl.day.on{border-color:#5EA63A;color:var(--day-deep);background:var(--day-tint)}
+.tgl.day.on .d{background:var(--day);box-shadow:0 0 8px var(--day)}
 .tgl.win.on{border-color:#D6A40A;color:var(--win-deep);background:rgba(245,194,27,.2)}
 .tgl.win.on .d{background:var(--win);box-shadow:0 0 8px var(--win)}
 .tgl.brk.on{border-color:var(--brk);color:var(--brk-deep);background:var(--brk-tint)}
 .tgl.brk.on .d{background:var(--brk);box-shadow:0 0 8px var(--brk)}
 .mini-sel{display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:10px;color:var(--muted)}
 .mini-sel select{background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:5px 7px;font-family:var(--fm);font-size:10.5px;color:var(--ink2);outline:none}
-.mini-sel select:focus{border-color:var(--amber2)}
+.mini-sel select:focus{border-color:var(--day-deep)}
 .tb-sp{flex:1}
 .hintline{font-family:var(--fm);font-size:9.5px;color:var(--dim);width:100%;padding-top:2px}
 .hintline b{color:var(--green-deep)}
 .hintline i{font-style:normal;color:var(--win-deep)}
 .hintline u{text-decoration:none;color:var(--brk-deep)}
+.hintline s{text-decoration:none;color:var(--day-deep)}
 
 /* ---------- board grid ---------- */
 .board-scroll{overflow-x:auto;position:relative}
-.board{min-width:1210px;position:relative;padding:0 0 6px}
-.row{display:grid;grid-template-columns:var(--lw) repeat(17,1fr);position:relative;z-index:1}
+.board{min-width:1320px;position:relative;padding:0 0 6px}
+.row{display:grid;grid-template-columns:var(--lw) repeat(21,1fr);position:relative;z-index:1}
 /* ribbons */
 .row.ribbon{height:30px;background:var(--surface2);border-bottom:1px solid var(--line)}
-.rlab{position:sticky;left:0;z-index:5;background:var(--surface2);border-right:1px solid var(--line);display:flex;align-items:center;padding:0 14px;
-  font-family:var(--fm);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rlab{position:sticky;left:0;z-index:5;background:var(--surface2);border-right:1px solid var(--line);display:flex;align-items:center;padding:0 12px;
+  font-family:var(--fm);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .row.ribbon.breakrow .rlab{color:var(--brk-deep)}
 .rtrack{grid-column:2/-1;position:relative}
 .rband{position:absolute;top:5px;bottom:5px;border-radius:6px;background:linear-gradient(90deg,var(--win2),var(--win));
   display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--fm);font-size:9.5px;font-weight:600;color:var(--win-ink);letter-spacing:.04em;
   box-shadow:0 2px 10px -3px rgba(214,164,10,.7),inset 0 1px 0 rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;padding:0 8px}
 .rband b{font-weight:600;opacity:.85}
+.rband.day{background:linear-gradient(90deg,var(--day2),var(--day));color:var(--day-ink);box-shadow:0 2px 10px -3px rgba(94,166,58,.7),inset 0 1px 0 rgba(255,255,255,.5)}
 .rband.brk{background:repeating-linear-gradient(45deg,var(--brk2) 0 5px,var(--brk) 5px 10px);color:#FFF6EC;
-  box-shadow:0 2px 10px -3px rgba(124,74,34,.7),inset 0 1px 0 rgba(255,255,255,.3);font-size:9px;letter-spacing:.08em}
-.brk-note{position:absolute;top:0;bottom:0;display:flex;align-items:center;font-family:var(--fm);font-size:9px;color:var(--brk-deep);white-space:nowrap;padding-left:9px}
-.board.no-window .row.ribbon:not(.breakrow){display:none}
+  box-shadow:0 2px 10px -3px rgba(124,74,34,.7),inset 0 1px 0 rgba(255,255,255,.3);font-size:8.5px;letter-spacing:.06em;padding:0 4px}
+.brk-note,.tail-note{position:absolute;top:0;bottom:0;display:flex;align-items:center;font-family:var(--fm);font-size:9px;white-space:nowrap;padding-left:9px}
+.brk-note{color:var(--brk-deep)}
+.tail-note{color:var(--muted)}
+.board.no-day .rband.day{display:none}
+.board.no-window .rband:not(.day):not(.brk){display:none}
+.board.no-day.no-window .row.ribbon.windows{display:none}
 .board.no-break .row.ribbon.breakrow{display:none}
 /* vertical bands */
 .band{position:absolute;top:0;bottom:0;z-index:0;pointer-events:none;
@@ -222,39 +237,46 @@ section{scroll-margin-top:74px}
   border-left:1.5px dashed var(--win-line);border-right:1.5px dashed var(--win-line)}
 .band::before,.band::after{content:"";position:absolute;left:-1.5px;right:-1.5px;height:3px;background:var(--win);opacity:.85}
 .band::before{top:0}.band::after{bottom:0}
+.band.dayband{background:linear-gradient(180deg,rgba(126,217,87,.22),rgba(126,217,87,.08));
+  border-left:1.5px dashed var(--day-line);border-right:1.5px dashed var(--day-line)}
+.band.dayband::before,.band.dayband::after{background:var(--day)}
 .band.breakband{background:repeating-linear-gradient(45deg,rgba(176,112,60,.22) 0 6px,rgba(176,112,60,.06) 6px 12px);
   border-left:1.5px dashed var(--brk);border-right:1.5px dashed var(--brk)}
 .band.breakband::before,.band.breakband::after{background:var(--brk)}
-.board.no-window .band:not(.breakband){display:none}
+.board.no-window .band.winband{display:none}
+.board.no-day .band.dayband{display:none}
 .board.no-break .band.breakband{display:none}
 .row.head{height:44px;border-bottom:1px solid var(--line2);background:var(--surface2)}
-.hlab{position:sticky;left:0;z-index:5;background:var(--surface2);display:flex;align-items:center;padding:0 14px;font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--line)}
-.hcell{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;color:var(--ink2);border-right:1px solid rgba(226,218,195,.7);position:relative;transition:background .2s,color .2s}
+.hlab{position:sticky;left:0;z-index:5;background:var(--surface2);display:flex;align-items:center;padding:0 12px;font-family:var(--fm);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--line)}
+.hcell{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fm);font-size:10.5px;color:var(--ink2);border-right:1px solid rgba(226,218,195,.7);position:relative;transition:background .2s,color .2s}
 .hcell.night{color:var(--cyan-deep)}
+.hcell.day{background-color:rgba(126,217,87,.24);color:var(--day-deep);font-weight:600;box-shadow:inset 0 -2px 0 var(--day)}
 .hcell.win{background-color:rgba(245,194,27,.24);color:var(--win-deep);font-weight:600;box-shadow:inset 0 -2px 0 var(--win)}
 .hcell.break{background-image:repeating-linear-gradient(45deg,rgba(176,112,60,.2) 0 4px,transparent 4px 8px);color:var(--brk-deep)}
 .hcell.win.break{box-shadow:inset 0 2px 0 var(--brk),inset 0 -2px 0 var(--win)}
 .hcell.mid{box-shadow:inset 2px 0 0 var(--cyan)}
 .hcell.win.mid{box-shadow:inset 2px 0 0 var(--cyan),inset 0 -2px 0 var(--win)}
-.hcell small{font-size:8px;color:var(--dim);letter-spacing:.08em}
+.hcell small{font-size:7.5px;color:var(--dim);letter-spacing:.06em}
 .hcell.mid small{color:var(--cyan)}
+.hcell.day small{color:#4E8F2C}
 .hcell.win small{color:#B08A08}
 .hcell.break small{color:var(--brk-deep);font-weight:600}
-.board.no-window .hcell.win{background-color:transparent;color:var(--ink2);font-weight:400;box-shadow:none}
+.board.no-day .hcell.day{background-color:transparent;color:var(--ink2);font-weight:400;box-shadow:none}
+.board.no-window .hcell.win{background-color:transparent;color:var(--cyan-deep);font-weight:400;box-shadow:none}
 .board.no-window .hcell.win.mid{box-shadow:inset 2px 0 0 var(--cyan)}
 .board.no-break .hcell.break{background-image:none;color:var(--win-deep)}
 .board.no-break .hcell.win.break{box-shadow:inset 0 -2px 0 var(--win)}
 .board.no-break .hcell.break small{display:none}
 .row.lane-row{height:64px;border-bottom:1px solid var(--line)}
-.llab{position:sticky;left:0;z-index:5;background:var(--surface);display:flex;align-items:center;gap:9px;padding:0 12px;border-right:1px solid var(--line)}
-.mbu{font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.06em;border-radius:6px;padding:3px 6px;flex:none;border:1px solid}
+.llab{position:sticky;left:0;z-index:5;background:var(--surface);display:flex;align-items:center;gap:8px;padding:0 11px;border-right:1px solid var(--line)}
+.mbu{font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.04em;border-radius:6px;padding:3px 5px;flex:none;border:1px solid}
 .mbu.m1{color:var(--m1d);border-color:rgba(217,142,11,.5);background:rgba(217,142,11,.12)}
 .mbu.m2{color:var(--m2d);border-color:rgba(46,134,171,.5);background:rgba(46,134,171,.12)}
 .mbu.m3{color:var(--m3d);border-color:rgba(154,107,192,.5);background:rgba(154,107,192,.12)}
 .llab .ln{font-size:12px;font-weight:600}
 .llab .ln small{display:block;font-family:var(--fm);font-size:8.5px;color:var(--dim);font-weight:400}
 .lane{grid-column:2/-1;position:relative;background:
-  repeating-linear-gradient(90deg,transparent 0 calc(100%/17 - 1px),rgba(226,218,195,.6) calc(100%/17 - 1px) calc(100%/17))}
+  repeating-linear-gradient(90deg,transparent 0 calc(100%/21 - 1px),rgba(226,218,195,.6) calc(100%/21 - 1px) calc(100%/21))}
 .lane.idlehint::after{content:"idle line — enable Add truck, then click a slot";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-family:var(--fm);font-size:9.5px;color:var(--dim);letter-spacing:.06em;pointer-events:none}
 .row.dimmed{opacity:.35;filter:saturate(.4)}
@@ -262,19 +284,19 @@ section{scroll-margin-top:74px}
 
 /* truck blocks = bold boxes */
 .truck{position:absolute;top:7px;bottom:7px;border-radius:10px;border:2px solid var(--tc);background:linear-gradient(170deg,#FFFDF6,var(--surface2));
-  display:flex;align-items:center;gap:8px;padding:0 10px;overflow:hidden;cursor:grab;user-select:none;touch-action:none;
+  display:flex;align-items:center;gap:6px;padding:0 8px;overflow:hidden;cursor:grab;user-select:none;touch-action:none;
   box-shadow:0 6px 16px -8px rgba(60,52,30,.3),inset 0 1px 0 rgba(255,255,255,.7);transition:box-shadow .15s,transform .15s,opacity .2s}
 .truck:hover{box-shadow:0 10px 24px -8px rgba(60,52,30,.35),0 0 0 1px var(--tc),0 0 20px -6px var(--tc);z-index:3}
 .truck:active{cursor:grabbing}
 .truck .prog{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--tc) 16%,transparent);width:0%;pointer-events:none;border-right:1px solid color-mix(in srgb,var(--tc) 45%,transparent)}
-.truck .tic{color:var(--tc);flex:none;position:relative}
+.truck .tic{color:var(--tc);flex:none;position:relative;display:flex}
 .truck .tx{position:relative;min-width:0;line-height:1.25}
-.truck .tid{font-family:var(--fm);font-size:9px;color:var(--muted);letter-spacing:.05em;display:flex;align-items:center;gap:5px}
+.truck .tid{font-family:var(--fm);font-size:8.5px;color:var(--muted);letter-spacing:.03em;display:flex;align-items:center;gap:4px}
 .truck .brkic{color:var(--brk);display:inline-flex}
-.truck .tpay{font-family:var(--fm);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;display:flex;align-items:baseline;gap:6px}
-.truck .tpay small{font-size:10px;color:var(--ink2);font-weight:600;background:var(--surface3);border:1px solid var(--line2);border-radius:5px;padding:1px 5px;letter-spacing:.02em}
+.truck .tpay{font-family:var(--fm);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;display:flex;align-items:baseline;gap:5px}
+.truck .tpay small{font-size:9.5px;color:var(--ink2);font-weight:600;background:var(--surface3);border:1px solid var(--line2);border-radius:5px;padding:1px 4px;letter-spacing:.02em}
 .truck.done .tpay small{color:var(--green-deep);border-color:rgba(47,123,79,.35);background:rgba(47,123,79,.1)}
-.truck .st{width:7px;height:7px;border-radius:50%;background:var(--dim);flex:none}
+.truck .st{width:6px;height:6px;border-radius:50%;background:var(--dim);flex:none}
 .truck.active .st{background:var(--amber);box-shadow:0 0 8px var(--amber);animation:pulse 1.1s ease-in-out infinite}
 .truck.done .st{background:var(--green);box-shadow:0 0 6px rgba(47,123,79,.6)}
 .truck.done{border-color:var(--green)}
@@ -285,7 +307,7 @@ section{scroll-margin-top:74px}
 .truck.invalid{border-color:var(--red)!important;box-shadow:0 0 0 2px var(--red),0 0 26px -4px var(--red)!important}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
 .ghost{position:absolute;top:7px;bottom:7px;border-radius:10px;border:2px dashed var(--green);background:rgba(47,123,79,.1);display:flex;align-items:center;justify-content:center;
-  font-family:var(--fm);font-size:10px;color:var(--green-deep);pointer-events:none;z-index:4}
+  font-family:var(--fm);font-size:9.5px;color:var(--green-deep);pointer-events:none;z-index:4;text-align:center;padding:0 4px}
 .ghost.bad{border-color:var(--red);background:rgba(194,69,58,.1);color:var(--red-deep)}
 
 /* column highlight + cursor */
@@ -296,15 +318,17 @@ section{scroll-margin-top:74px}
 
 /* ---------- chart row ---------- */
 .row.chart-row{height:216px;border-top:2px solid var(--line2);background:linear-gradient(180deg,rgba(243,237,221,.7),transparent)}
-.clab{position:sticky;left:0;z-index:5;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 14px}
+.clab{position:sticky;left:0;z-index:5;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 12px}
 .clab b{font-family:var(--fd);font-size:13px;font-weight:600;color:var(--amber2)}
-.clab span{font-family:var(--fm);font-size:8.5px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.clab span{font-family:var(--fm);font-size:8.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .clab .pk{font-family:var(--fm);font-size:9px;color:var(--cyan-deep);margin-top:4px}
-.chartlane{grid-column:2/-1;position:relative;display:grid;grid-template-columns:repeat(17,1fr);align-items:end;padding:26px 0 24px}
+.chartlane{grid-column:2/-1;position:relative;display:grid;grid-template-columns:repeat(21,1fr);align-items:end;padding:26px 0 24px}
 .barcell{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;border-right:1px solid rgba(226,218,195,.5);cursor:pointer}
-.barcell .bar{width:62%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#F2B33D,#C77E0A);position:relative;min-height:2px;
+.barcell .bar{width:64%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#F2B33D,#C77E0A);position:relative;min-height:2px;
   box-shadow:0 0 16px -6px rgba(233,162,27,.5);transition:height .45s cubic-bezier(.2,.8,.25,1),opacity .3s,filter .15s,background .25s,box-shadow .2s}
 .barcell:hover .bar{filter:brightness(1.08)}
+.barcell.day .bar{background:linear-gradient(180deg,var(--day3),#6FC63F);box-shadow:0 0 18px -6px rgba(126,217,87,.8)}
+.barcell.day .bval{color:var(--day-deep)}
 .barcell.win .bar{background:linear-gradient(180deg,var(--win3),#F0BE1E);box-shadow:0 0 18px -6px rgba(245,194,27,.75)}
 .barcell.win .bval{color:var(--win-deep)}
 .barcell.break .bar{outline:1.5px dashed var(--brk);outline-offset:2px}
@@ -314,10 +338,10 @@ section{scroll-margin-top:74px}
 .barcell.zero .bar{background:var(--line2);box-shadow:none;outline:none}
 .barcell.zero .bval{color:var(--dim)}
 .barcell.future .bar{opacity:.45}
-.barcell .bval{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:9.5px;font-weight:600;color:var(--amber2);white-space:nowrap;transition:bottom .45s cubic-bezier(.2,.8,.25,1)}
-.barcell .bx{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:8.5px;color:var(--dim)}
+.barcell .bval{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:9px;font-weight:600;color:var(--amber2);white-space:nowrap;transition:bottom .45s cubic-bezier(.2,.8,.25,1)}
+.barcell .bx{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:8px;color:var(--dim)}
 .chartsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.chartlegend{display:flex;gap:16px;align-items:center;padding:9px 16px;border-top:1px solid var(--line);font-family:var(--fm);font-size:9.5px;color:var(--muted);flex-wrap:wrap}
+.chartlegend{display:flex;gap:15px;align-items:center;padding:9px 16px;border-top:1px solid var(--line);font-family:var(--fm);font-size:9.5px;color:var(--muted);flex-wrap:wrap}
 .chartlegend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
 .chartlegend i.ring{background:var(--win3);box-shadow:0 0 0 2px var(--amber-deep)}
 .chartlegend i.hatch{background:repeating-linear-gradient(45deg,var(--brk2) 0 3px,var(--brk) 3px 6px)}
@@ -338,16 +362,17 @@ section{scroll-margin-top:74px}
 table.mani{width:100%;border-collapse:collapse;font-size:12px;min-width:680px}
 .mani th{position:sticky;top:0;z-index:2;background:var(--surface2);text-align:left;font-family:var(--fm);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:9px 11px;border-bottom:1px solid var(--line2);white-space:nowrap}
 .mani th button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;display:flex;gap:5px;align-items:center;padding:0}
-.mani th button:hover{color:var(--amber2)}
-.mani th .si{color:var(--dim)} .mani th .si.on{color:var(--amber2)}
+.mani th button:hover{color:var(--day-deep)}
+.mani th .si{color:var(--dim)} .mani th .si.on{color:var(--day-deep)}
 .mani th.yl{color:var(--win-deep)}
 .mani td{padding:9px 11px;border-bottom:1px solid var(--line);font-family:var(--fm);font-size:11.5px;color:var(--ink2);white-space:nowrap}
 .mani tr.mrow{cursor:pointer;transition:background .12s}
-.mani tr.mrow:hover{background:rgba(245,194,27,.1)}
-.mani tr.mrow.sel{background:rgba(245,194,27,.16);box-shadow:inset 3px 0 0 var(--win)}
+.mani tr.mrow:hover{background:var(--day-tint)}
+.mani tr.mrow.sel{background:rgba(126,217,87,.24);box-shadow:inset 3px 0 0 var(--day)}
 .mani .tid{color:var(--ink);font-weight:600}
 .mani .pay{color:var(--amber2);font-weight:600}
 .mani .fin{color:var(--win-deep);font-weight:600}
+.mani .fin.dayfin{color:var(--day-deep)}
 .mani .dur span{background:var(--surface3);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:600;color:var(--ink2)}
 .mani .brkchip{display:inline-block;margin-left:6px;font-size:8px;font-weight:600;letter-spacing:.06em;color:#FFF6EC;background:var(--brk);border-radius:4px;padding:1.5px 5px;vertical-align:1px}
 .mani .tl{color:var(--ink2)}
@@ -360,13 +385,14 @@ table.mani{width:100%;border-collapse:collapse;font-size:12px;min-width:680px}
 .mani .del:hover{color:var(--red-deep);background:rgba(194,69,58,.12)}
 .mani-empty{padding:34px;text-align:center;color:var(--muted);font-size:12px}
 .ins{padding:16px}
-.ins-t{display:flex;flex-direction:column;gap:10px}
-.ins-row{display:flex;align-items:center;gap:11px;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.ins-t{display:flex;flex-direction:column;gap:9px}
+.ins-row{display:flex;align-items:center;gap:11px;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.ins-row.hlday{background:linear-gradient(120deg,rgba(168,232,107,.36),var(--surface2));border-color:rgba(94,166,58,.45)}
 .ins-row.hl{background:linear-gradient(120deg,rgba(255,224,102,.32),var(--surface2));border-color:rgba(214,164,10,.45)}
 .ins-row.hlbrk{background:linear-gradient(120deg,rgba(216,154,99,.26),var(--surface2));border-color:rgba(176,112,60,.45)}
-.ins-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.ins-ic{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;flex:none}
 .ins-row .k{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.ins-row .v{font-family:var(--fm);font-size:14px;font-weight:600;margin-top:2px}
+.ins-row .v{font-family:var(--fm);font-size:13.5px;font-weight:600;margin-top:2px}
 .ins-row .v small{font-size:10px;color:var(--muted);font-weight:400}
 .mbubar{display:flex;height:12px;border-radius:7px;overflow:hidden;border:1px solid var(--line2);margin:14px 0 8px}
 .mbubar i{display:block;height:100%;transition:width .5s}
@@ -376,6 +402,7 @@ table.mani{width:100%;border-collapse:collapse;font-size:12px;min-width:680px}
 .ins-note b{color:var(--amber2)}
 .ins-note i{font-style:normal;color:var(--win-deep);font-weight:600;background:var(--win-tint);border-radius:4px;padding:0 4px}
 .ins-note u{text-decoration:none;color:var(--brk-deep);font-weight:600;background:var(--brk-tint);border-radius:4px;padding:0 4px}
+.ins-note s{text-decoration:none;color:var(--day-deep);font-weight:600;background:var(--day-tint);border-radius:4px;padding:0 4px}
 
 footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px;padding-top:16px;border-top:1px dashed var(--line2);font-family:var(--fm);font-size:9.5px;color:var(--dim)}
 
@@ -396,30 +423,38 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
 .dw-cap{font-size:10.5px;color:var(--muted);margin:4px 0 14px}
 .dw-cap b{color:var(--ink2)}
 .dw-eta{background:linear-gradient(150deg,rgba(255,224,102,.4),var(--surface2));border:1px solid rgba(214,164,10,.45);border-radius:13px;padding:13px 14px;margin-bottom:14px;position:relative;overflow:hidden}
+.dw-eta.dayfin{background:linear-gradient(150deg,rgba(168,232,107,.42),var(--surface2));border-color:rgba(94,166,58,.45)}
 .dw-eta::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--win2),var(--win))}
+.dw-eta.dayfin::before{background:linear-gradient(90deg,var(--day2),var(--day))}
 .dw-eta-h{display:flex;align-items:center;gap:7px;font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--win-deep);margin-bottom:9px;flex-wrap:wrap}
+.dw-eta.dayfin .dw-eta-h{color:var(--day-deep)}
 .dw-eta-h svg{flex:none}
 .dw-eta-h .tag{margin-left:auto;font-size:8.5px;letter-spacing:.06em;background:rgba(245,194,27,.3);border-radius:99px;padding:2px 7px;text-transform:none}
+.dw-eta-h .tag.day{background:rgba(126,217,87,.34);color:var(--day-deep)}
+.dw-eta-h .tag.tail{background:var(--surface3);color:var(--muted)}
 .dw-eta-h .tag.brk{margin-left:0;background:var(--brk-tint);color:var(--brk-deep)}
 .dw-eta-main{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .dw-eta-fin .k{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .dw-eta-fin .v{font-family:var(--fm);font-size:27px;font-weight:600;color:var(--win-deep);line-height:1}
+.dw-eta.dayfin .dw-eta-fin .v{color:var(--day-deep)}
 .dw-eta-left{text-align:right}
 .dw-eta-left .k{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .dw-eta-left .v{font-family:var(--fm);font-size:19px;font-weight:600;color:var(--ink);line-height:1.1}
 .dw-eta-bar{height:7px;border-radius:5px;background:var(--surface3);border:1px solid var(--line2);overflow:hidden;margin:11px 0 8px}
 .dw-eta-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--win2),var(--win));transition:width .2s}
+.dw-eta.dayfin .dw-eta-bar i{background:linear-gradient(90deg,var(--day2),var(--day))}
 .dw-eta-note{font-size:10.5px;line-height:1.55;color:var(--ink2)}
 .dw-eta-note b{color:var(--win-deep)}
+.dw-eta.dayfin .dw-eta-note b{color:var(--day-deep)}
 .dw-eta-note u{text-decoration:none;color:var(--brk-deep);font-weight:600}
 .field{margin-bottom:13px}
 .field .fl{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .step{display:flex;align-items:center;gap:8px}
 .step button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);font-size:15px;font-weight:700;display:grid;place-items:center;transition:.12s}
-.step button:hover{border-color:var(--amber2);color:var(--amber-deep)}
+.step button:hover{border-color:var(--day-deep);color:var(--day-deep)}
 .step .val{flex:1;text-align:center;font-family:var(--fm);font-size:14px;font-weight:600;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:7px 0}
 .field select{width:100%;background:var(--surface2);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;font-family:var(--fm);font-size:12px;color:var(--ink);outline:none}
-.field select:focus{border-color:var(--amber2)}
+.field select:focus{border-color:var(--day-deep)}
 .dw-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
 .dw-tile{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
 .dw-tile.yl{background:rgba(245,194,27,.16);border-color:rgba(214,164,10,.4)}
@@ -432,20 +467,21 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
 /* ---------- toast / tooltip ---------- */
 .toast{position:fixed;left:20px;bottom:20px;z-index:100;display:flex;align-items:center;gap:11px;background:var(--ink);border:1px solid #3A4433;color:var(--bg0);border-radius:12px;padding:12px 15px;font-size:12.5px;font-weight:600;box-shadow:var(--sh);transform:translateY(18px);opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,.8,.25,1);max-width:min(430px,90vw)}
 .toast.show{transform:none;opacity:1;pointer-events:auto}
-.toast svg{color:var(--amber);flex:none}
+.toast svg{color:var(--day);flex:none}
 .toast.err svg{color:#FF9A8C}
 .toast .undo{border:1px solid var(--gold);background:rgba(232,193,92,.14);color:var(--gold);border-radius:8px;padding:5px 11px;font-size:11px;font-weight:700;margin-left:4px}
 .toast .undo:hover{background:rgba(232,193,92,.28)}
-.tooltip{position:fixed;z-index:110;pointer-events:none;background:var(--ink);border:1px solid #3A4433;border-radius:9px;padding:8px 11px;font-family:var(--fm);font-size:10px;line-height:1.7;color:#E8E2D0;box-shadow:var(--sh);opacity:0;transition:opacity .12s;max-width:250px}
+.tooltip{position:fixed;z-index:110;pointer-events:none;background:var(--ink);border:1px solid #3A4433;border-radius:9px;padding:8px 11px;font-family:var(--fm);font-size:10px;line-height:1.7;color:#E8E2D0;box-shadow:var(--sh);opacity:0;transition:opacity .12s;max-width:260px}
 .tooltip.show{opacity:1}
 .tooltip b{color:var(--gold)}
 .tooltip em{font-style:normal;color:var(--win2)}
+.tooltip s{text-decoration:none;color:var(--day2)}
 .tooltip u{text-decoration:none;color:var(--brk2)}
 
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.8,.25,1),transform .7s cubic-bezier(.2,.8,.25,1)}
 .js .rv.in{opacity:1;transform:none}
 
-@media (max-width:1240px){.mani .col-dur{display:none}table.mani{min-width:600px}}
+@media (max-width:1240px){.kpis{grid-template-columns:repeat(3,1fr)}.mani .col-dur{display:none}table.mani{min-width:600px}}
 @media (max-width:1100px){.lower{grid-template-columns:1fr}.hero{grid-template-columns:1fr;gap:20px}}
 @media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.nav{display:none}}
 @media (max-width:760px){
@@ -477,7 +513,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
     <a href="#manifest" data-target="manifest">Manifest</a>
   </nav>
   <div class="top-actions">
-    <span class="badge">SHIFT <b>13:00 → 05:00</b> · <span class="w">17:00 → 02:00</span> · <span class="k">ISHOMA 18–19</span></span>
+    <span class="badge">SHIFT <b>08:00 → 05:00</b> · <span class="d">DAY 08–17</span> · <span class="w">NIGHT 17–02</span> · <span class="k">ISHOMA 18–19</span></span>
     <button class="btn btn-ghost" id="resetBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset plan</button>
     <button class="btn btn-pri" id="exportBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Export CSV</button>
   </div>
@@ -488,21 +524,22 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
     <div>
       <div class="eyebrow rv">Truck slot plan · bagging line dispatch</div>
       <h1 class="rv" style="transition-delay:.06s">Every bold box is a <em>truck</em>.<br>Every hour is a slot.</h1>
-      <p class="lede rv" style="transition-delay:.12s">The loading sheet rebuilt as a live slot board: <b>15 trucks</b> across lines 1–3 carry
-        <b>607 t</b> of soybeans out of the yard between 15:00 and 03:00. Each box shows its payload and
-        <b>loading duration in hours</b>. The <span class="m">17:00 → 02:00 window</span> is shaded soft bright yellow,
-        and the <span class="k">ISHOMA break · 18:00 → 19:00</span> is hatched across the timeline, lanes and chart.</p>
+      <p class="lede rv" style="transition-delay:.12s">The loading sheet rebuilt as a live slot board across the full
+        <b>08:00 → 05:00</b> shift — <b>21 hourly slots</b>. <b>15 trucks</b> on lines 1–3 carry <b>607 t</b> of soybeans
+        out of the yard between 15:00 and 03:00. The <span class="g">08:00 → 17:00 day window</span> is shaded soft bright green,
+        the <span class="m">17:00 → 02:00 night window</span> soft bright yellow, and <span class="k">ISHOMA · 18:00 → 19:00</span> is hatched across timeline, lanes and chart.</p>
       <div class="chips rv" style="transition-delay:.18s">
-        <span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 16h11V7H2zM13 10h5l3.4 3.4V16H13z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>15 trucks · 2 h each</span>
-        <span class="chip yl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 12h16"/></svg>Window 17:00–02:00 · 470 t</span>
+        <span class="chip gr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>Day 08:00–17:00 · 100 t</span>
+        <span class="chip yl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>Night 17:00–02:00 · 470 t</span>
         <span class="chip brk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9h2.5a2.5 2.5 0 0 1 0 5H17M6 3v2M10 3v2M14 3v2"/></svg>ISHOMA 18:00–19:00</span>
+        <span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 16h11V7H2zM13 10h5l3.4 3.4V16H13z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>15 trucks · 2 h each</span>
         <span class="chip cy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/></svg>Peak 55.5 t/h · 19:00–01:00</span>
       </div>
     </div>
     <div class="convoy rv" style="transition-delay:.15s" aria-hidden="true">
       <div class="convoy-h"><b>Yard cam · dispatch lane</b><span id="convoyCount">15 rigs queued</span></div>
       <div class="road">
-        <span class="win"></span><span class="brk"></span>
+        <span class="day"></span><span class="win"></span><span class="brk"></span>
         <svg class="rig r1" width="64" height="34" viewBox="0 0 64 34"><path d="M2 22h34V6H2zM36 12h14l9 8v2H36z" fill="#D98E0B"/><path d="M5 9h26M5 13h26M5 17h26" stroke="#FBF8EF" stroke-width="1.4"/><circle cx="12" cy="26" r="4.4" fill="#242B20"/><circle cx="12" cy="26" r="1.8" fill="#FBF8EF"/><circle cx="46" cy="26" r="4.4" fill="#242B20"/><circle cx="46" cy="26" r="1.8" fill="#FBF8EF"/><rect x="56" y="14" width="3" height="3" fill="#8A5A06"/></svg>
         <svg class="rig r2" width="64" height="34" viewBox="0 0 64 34"><path d="M2 22h34V6H2zM36 12h14l9 8v2H36z" fill="#2E86AB"/><path d="M5 9h26M5 13h26M5 17h26" stroke="#FBF8EF" stroke-width="1.4"/><circle cx="12" cy="26" r="4.4" fill="#242B20"/><circle cx="12" cy="26" r="1.8" fill="#FBF8EF"/><circle cx="46" cy="26" r="4.4" fill="#242B20"/><circle cx="46" cy="26" r="1.8" fill="#FBF8EF"/></svg>
         <svg class="rig r3" width="64" height="34" viewBox="0 0 64 34"><path d="M2 22h34V6H2zM36 12h14l9 8v2H36z" fill="#9A6BC0"/><path d="M5 9h26M5 13h26M5 17h26" stroke="#FBF8EF" stroke-width="1.4"/><circle cx="12" cy="26" r="4.4" fill="#242B20"/><circle cx="12" cy="26" r="1.8" fill="#FBF8EF"/><circle cx="46" cy="26" r="4.4" fill="#242B20"/><circle cx="46" cy="26" r="1.8" fill="#FBF8EF"/></svg>
@@ -517,18 +554,23 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
       <div class="kpi-v"><span id="kTotal">607</span><span class="u">t</span></div>
       <div class="kpi-s"><span class="pill am" id="kLoadedPill">0 t loaded</span><span id="kFilterNote">all MBUs</span></div>
     </div>
-    <div class="kpi rv" style="--kc:var(--m2);--kct:rgba(46,134,171,.12);--kcd:var(--m2d);transition-delay:.05s">
+    <div class="kpi rv" style="--kc:var(--m2);--kct:rgba(46,134,171,.12);--kcd:var(--m2d);transition-delay:.04s">
       <div class="kpi-h"><span class="kpi-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h11V7H2zM13 10h5l3.4 3.4V16H13z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></span><span>Trucks</span></div>
       <div class="kpi-v"><span id="kTrucks">15</span><span class="u">rigs</span></div>
       <div class="kpi-s"><span class="pill cy" id="kAvg">avg 40.5 t</span><span id="kDone">0 dispatched</span></div>
     </div>
-    <div class="kpi rv" style="--kc:var(--green);--kct:rgba(47,123,79,.12);--kcd:var(--green-deep);transition-delay:.1s">
+    <div class="kpi rv" style="--kc:var(--green);--kct:rgba(47,123,79,.12);--kcd:var(--green-deep);transition-delay:.08s">
       <div class="kpi-h"><span class="kpi-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span>Peak slot rate</span></div>
       <div class="kpi-v"><span id="kPeak">55.5</span><span class="u">t/h</span></div>
-      <div class="kpi-s"><span class="pill gr" id="kPeakWin">19:00 – 01:00</span></div>
+      <div class="kpi-s"><span class="pill dg" id="kPeakWin">19:00 – 01:00</span><span id="kActive">12 h of 21 active</span></div>
     </div>
-    <div class="kpi rv" style="--kc:linear-gradient(90deg,var(--win2),var(--win));--kct:rgba(245,194,27,.22);--kcd:var(--win-deep);transition-delay:.15s">
-      <div class="kpi-h"><span class="kpi-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 12h16"/></svg></span><span>17:00–02:00 window</span></div>
+    <div class="kpi rv" style="--kc:linear-gradient(90deg,var(--day2),var(--day));--kct:var(--day-tint);--kcd:var(--day-deep);transition-delay:.12s">
+      <div class="kpi-h"><span class="kpi-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span><span>Day 08:00–17:00</span></div>
+      <div class="kpi-v"><span id="kDayT">100</span><span class="u">t</span></div>
+      <div class="kpi-s"><span class="pill gr" id="kDayPct">16% of plan</span><span id="kDayH">9 h window</span></div>
+    </div>
+    <div class="kpi rv" style="--kc:linear-gradient(90deg,var(--win2),var(--win));--kct:rgba(245,194,27,.22);--kcd:var(--win-deep);transition-delay:.16s">
+      <div class="kpi-h"><span class="kpi-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span><span>Night 17:00–02:00</span></div>
       <div class="kpi-v"><span id="kWindowT">470</span><span class="u">t</span></div>
       <div class="kpi-s"><span class="pill yl" id="kWindowPct">77% of plan</span><span class="pill brk" id="kBreak">ISHOMA 50 t</span></div>
     </div>
@@ -538,7 +580,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
     <div class="sec-head rv">
       <div class="eyebrow">Slot board</div>
       <h2>Trucks × time slots</h2>
-      <span class="note">bold box = 1 truck · badge = loading hours (start → finish)</span>
+      <span class="note">21 slots · 08:00 → 05:00 · bold box = 1 truck · badge = loading hours</span>
     </div>
 
     <div class="card rv" style="transition-delay:.06s">
@@ -546,10 +588,10 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
         <button class="play" id="playBtn" aria-label="Play shift simulation">
           <svg id="playIco" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
         </button>
-        <div class="clock"><span id="clockTx">13:00</span><small>SHIFT CLOCK</small></div>
+        <div class="clock"><span id="clockTx">08:00</span><small>SHIFT CLOCK</small></div>
         <div class="scrub">
-          <span class="end">13:00</span>
-          <input type="range" id="scrub" min="0" max="17" step="0.02" value="0" aria-label="Scrub shift time">
+          <span class="end">08:00</span>
+          <input type="range" id="scrub" min="0" max="21" step="0.02" value="0" aria-label="Scrub shift time">
           <span class="end">05:00</span>
         </div>
         <div class="seg" id="speedSeg" role="group" aria-label="Simulation speed">
@@ -569,6 +611,7 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
           <button data-cm="bars" class="on">Bars</button><button data-cm="area">Area</button>
         </div>
         <button class="tgl" id="cumTgl" aria-pressed="false"><span class="d"></span>Cumulative</button>
+        <button class="tgl day on" id="dayTgl" aria-pressed="true"><span class="d"></span>08:00–17:00</button>
         <button class="tgl win on" id="winTgl" aria-pressed="true"><span class="d"></span>17:00–02:00</button>
         <button class="tgl brk on" id="brkTgl" aria-pressed="true"><span class="d"></span>ISHOMA</button>
         <button class="tgl add" id="addTgl" aria-pressed="false"><span class="d"></span>Add truck</button>
@@ -580,14 +623,18 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
         </span>
         <span class="tb-sp"></span>
         <button class="btn btn-ghost" id="undoBtn" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
-        <span class="hintline" id="hintLine">Drag a truck to move it · click a box for its <i>finish time &amp; hours left</i> · <u>ISHOMA 18:00–19:00</u> is hatched · <b>Add truck</b> then click any free slot.</span>
+        <span class="hintline" id="hintLine">Drag a truck to move it · click a box for its <i>finish time &amp; hours left</i> · <s>green 08–17</s> / <i>yellow 17–02</i> / <u>ISHOMA 18–19</u> · <b>Add truck</b> then click any free slot.</span>
       </div>
 
       <div class="board-scroll" id="boardScroll">
         <div class="board" id="grid">
-          <div class="row ribbon" id="ribbon">
-            <div class="rlab">Key window</div>
-            <div class="rtrack"><div class="rband" id="rband"></div></div>
+          <div class="row ribbon windows" id="ribbon">
+            <div class="rlab">Shift windows</div>
+            <div class="rtrack">
+              <div class="rband day" id="dayband"></div>
+              <div class="rband" id="rband"></div>
+              <div class="tail-note" id="tailNote"></div>
+            </div>
           </div>
           <div class="row ribbon breakrow" id="brkRibbon">
             <div class="rlab">Break</div>
@@ -598,10 +645,11 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
             <div class="clab"><b>Total tonnage</b><span>t per time slot</span><span class="pk" id="peakTag">peak 55.5 t/h</span></div>
             <div class="chartlane" id="chartLane"><svg class="chartsvg" id="chartSvg"></svg></div>
           </div>
-          <div class="band" id="band"></div>
+          <div class="band dayband" id="dayBand"></div>
+          <div class="band winband" id="band"></div>
           <div class="band breakband" id="brkBand"></div>
           <div class="colhl" id="colHl"></div>
-          <div class="cursor" id="cursor"><span class="ct" id="cursorTx">13:00</span></div>
+          <div class="cursor" id="cursor"><span class="ct" id="cursorTx">08:00</span></div>
           <div class="emptyboard" id="emptyBoard">
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#A5A28A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h11V7H2zM13 10h5l3.4 3.4V16H13z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>
             <b>No trucks on the board</b><p>Add one, or restore the seeded shift plan.</p>
@@ -611,9 +659,10 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
       </div>
 
       <div class="chartlegend">
-        <span><i style="background:linear-gradient(180deg,#F2B33D,#C77E0A)"></i>slot tonnage (t/h)</span>
-        <span><i style="background:linear-gradient(180deg,var(--win3),#F0BE1E)"></i>17:00–02:00 window</span>
+        <span><i style="background:linear-gradient(180deg,var(--day3),#6FC63F)"></i>08:00–17:00 day</span>
+        <span><i style="background:linear-gradient(180deg,var(--win3),#F0BE1E)"></i>17:00–02:00 night</span>
         <span><i class="hatch"></i>ISHOMA 18:00–19:00</span>
+        <span><i style="background:linear-gradient(180deg,#F2B33D,#C77E0A)"></i>outside windows</span>
         <span><i class="ring"></i>peak slots (ringed)</span>
         <span><i style="background:var(--cyan)"></i>cumulative (t)</span>
         <span><i style="background:var(--line2)"></i>idle slot</span>
@@ -646,8 +695,10 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
       <div class="panel-h"><b>Shift insights</b><span class="cnt">live from the board</span></div>
       <div class="ins">
         <div class="ins-t">
-          <div class="ins-row hl"><span class="ins-ic" style="background:rgba(245,194,27,.26);color:var(--win-deep)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 12h16"/></svg></span>
-            <div><div class="k">17:00 → 02:00 window</div><div class="v" id="insWindow">470 t <small>· 77% of plan · 9 h</small></div></div></div>
+          <div class="ins-row hlday"><span class="ins-ic" style="background:var(--day-tint);color:var(--day-deep)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span>
+            <div><div class="k">Day · 08:00 → 17:00</div><div class="v" id="insDay">100 t <small>· 16% of plan · 9 h</small></div></div></div>
+          <div class="ins-row hl"><span class="ins-ic" style="background:rgba(245,194,27,.26);color:var(--win-deep)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
+            <div><div class="k">Night · 17:00 → 02:00</div><div class="v" id="insWindow">470 t <small>· 77% of plan · 9 h</small></div></div></div>
           <div class="ins-row hlbrk"><span class="ins-ic" style="background:var(--brk-tint);color:var(--brk-deep)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9h2.5a2.5 2.5 0 0 1 0 5H17M6 3v2M10 3v2M14 3v2"/></svg></span>
             <div><div class="k">ISHOMA · 18:00 → 19:00</div><div class="v" id="insBreak">50 t scheduled <small>· 2 trucks crossing</small></div></div></div>
           <div class="ins-row"><span class="ins-ic" style="background:rgba(233,162,27,.14);color:var(--amber2)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
@@ -662,15 +713,15 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
         <p class="ins-note">Reading the sheet: a <b>25</b> cell means 25 t loaded on that line during that hour.
           A bold box spanning two slots is one truck taking <b>50 t</b> over <b>2 h</b>; the 18.5 boxes take <b>37 t</b>, also 2 h.
           Column sums reproduce the sheet's Total Tonage row exactly: 50 → 55.5 → 37 → 0.
-          The <i>soft yellow band</i> marks 17:00–02:00; the <u>coffee hatch</u> marks ISHOMA (rest · prayer · meal) at 18:00–19:00.
-          Line 6 belongs to <b>MBU 3</b>.</p>
+          <s>Green</s> marks the 08:00–17:00 day window, <i>yellow</i> the 17:00–02:00 night window,
+          and the <u>coffee hatch</u> marks ISHOMA (rest · prayer · meal) at 18:00–19:00. Line 6 belongs to <b>MBU 3</b>.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <span>LOAD-OUT BOARD · soybean flat storage &amp; bagging · slot board rebuilt from the loading sheet</span>
-    <span>13:00 → 05:00 · window 17:00 → 02:00 · ISHOMA 18:00 → 19:00 · metric tons</span>
+    <span>08:00 → 05:00 · 21 slots · day 08–17 · night 17–02 · ISHOMA 18–19 · metric tons</span>
   </footer>
 </main>
 
@@ -693,9 +744,11 @@ footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin
 <script>
 'use strict';
 /* ================= MODEL ================= */
-const HOURS=17, START=13, LW=148;
-const WIN_A=4, WIN_B=13;            /* 17:00 → 02:00 (exclusive end) = 9 h */
-const BRK_A=5, BRK_B=6;             /* ISHOMA 18:00 → 19:00 = 1 h */
+const HOURS=21, START=8, LW=148;      /* 08:00 → 05:00 next day = 21 hourly slots */
+const DAY_A=0, DAY_B=9;               /* 08:00 → 17:00 soft bright green */
+const WIN_A=9, WIN_B=18;              /* 17:00 → 02:00 soft bright yellow */
+const BRK_A=10, BRK_B=11;             /* ISHOMA 18:00 → 19:00 */
+const MID=(24-START)%24;              /* midnight slot index = 16 */
 const LINES=[
   {id:'L1',mbu:1,name:'Line 1'},{id:'L2',mbu:1,name:'Line 2'},
   {id:'L3',mbu:2,name:'Line 3'},{id:'L4',mbu:2,name:'Line 4'},
@@ -709,14 +762,15 @@ let seq=0;
 const mk=(line,start,len,rate)=>({id:'T-'+String(++seq).padStart(2,'0'),line,start,len,rate});
 function seed(){
   seq=0; const t=[];
-  [[2,25],[4,25],[6,18.5],[8,18.5],[10,18.5],[12,18.5]].forEach(([s,r])=>t.push(mk('L1',s,2,r)));
-  [[2,25],[4,25],[6,18.5],[8,18.5],[10,18.5],[12,18.5]].forEach(([s,r])=>t.push(mk('L2',s,2,r)));
-  [[6,18.5],[8,18.5],[10,18.5]].forEach(([s,r])=>t.push(mk('L3',s,2,r)));
+  /* 15:00, 17:00, 19:00, 21:00, 23:00, 01:00 */
+  [[7,25],[9,25],[11,18.5],[13,18.5],[15,18.5],[17,18.5]].forEach(([s,r])=>t.push(mk('L1',s,2,r)));
+  [[7,25],[9,25],[11,18.5],[13,18.5],[15,18.5],[17,18.5]].forEach(([s,r])=>t.push(mk('L2',s,2,r)));
+  [[11,18.5],[13,18.5],[15,18.5]].forEach(([s,r])=>t.push(mk('L3',s,2,r)));
   return t;
 }
-const state={trucks:seed(),filter:'all',query:'',chart:'bars',cum:false,add:false,win:true,brk:true,newRate:18.5,newLen:2,
-  t:0,playing:false,speed:1,sort:{key:'start',dir:1},sel:null};
-let undoStack=[], colW=62, toastTimer=null, raf=null, lastTs=0, endedToast=false;
+const state={trucks:seed(),filter:'all',query:'',chart:'bars',cum:false,add:false,day:true,win:true,brk:true,
+  newRate:18.5,newLen:2,t:0,playing:false,speed:1,sort:{key:'start',dir:1},sel:null};
+let undoStack=[], colW=56, toastTimer=null, raf=null, lastTs=0, endedToast=false;
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -729,6 +783,7 @@ const loadedAt=t=>filtered().reduce((a,tr)=>a+tr.rate*Math.max(0,Math.min(t-tr.s
 const statusOf=(tr,t)=>t>=tr.start+tr.len?'done':(t>tr.start?'active':'queued');
 const overlaps=(line,start,len,except)=>state.trucks.some(o=>o.id!==except&&o.line===line&&start<o.start+o.len&&start+len>o.start);
 const clockStr=t=>{const h=(START+Math.floor(t))%24,m=Math.floor((t%1)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');};
+const inDay=i=>i>=DAY_A&&i<DAY_B;
 const inWin=i=>i>=WIN_A&&i<WIN_B;
 const inBrk=i=>i>=BRK_A&&i<BRK_B;
 const crossesBreak=tr=>tr.start<BRK_B&&tr.start+tr.len>BRK_A;
@@ -743,7 +798,7 @@ function leftText(tr,t){
   if(st==='active')return durStr(tr.start+tr.len-t);
   return 'in '+durStr(tr.start-t);
 }
-const CUP='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9h2.5a2.5 2.5 0 0 1 0 5H17"/></svg>';
+const CUP='<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 9h2.5a2.5 2.5 0 0 1 0 5H17"/></svg>';
 
 /* ================= BOARD BUILD ================= */
 function buildBoard(){
@@ -751,8 +806,15 @@ function buildBoard(){
   for(let i=0;i<HOURS;i++){
     const h=(START+i)%24, night=h>=18||h<6;
     const c=document.createElement('div');
-    c.className='hcell'+(night?' night':'')+(h===0?' mid':'')+(inWin(i)?' win':'')+(inBrk(i)?' break':'');
-    c.innerHTML=slotLabel(i)+(inBrk(i)?'<small>ISHOMA</small>':(h===0?'<small>MIDNIGHT</small>':(i===0?'<small>SHIFT START</small>':(i===WIN_A?'<small>WINDOW IN</small>':(i===WIN_B?'<small>WINDOW END</small>':'')))));
+    c.className='hcell'+(night?' night':'')+(h===0?' mid':'')+(inDay(i)?' day':'')+(inWin(i)?' win':'')+(inBrk(i)?' break':'');
+    let sub='';
+    if(inBrk(i))sub='ISHOMA';
+    else if(i===0)sub='SHIFT START';
+    else if(h===0)sub='MIDNIGHT';
+    else if(i===DAY_B)sub='HANDOVER';
+    else if(i===WIN_B)sub='WINDOW END';
+    else if(i===HOURS-1)sub='LAST SLOT';
+    c.innerHTML=slotLabel(i)+(sub?'<small>'+sub+'</small>':'');
     head.appendChild(c);
   }
   const chartRow=document.querySelector('.chart-row');
@@ -774,23 +836,25 @@ function buildBoard(){
 /* ================= BANDS / RIBBONS ================= */
 function renderWindow(){
   const grid=$('#grid'), W=grid.clientWidth, cw=(W-LW)/HOURS;
-  const band=$('#band');
-  band.style.left=(LW+WIN_A*cw)+'px';
-  band.style.width=((WIN_B-WIN_A)*cw)+'px';
-  const bb=$('#brkBand');
-  bb.style.left=(LW+BRK_A*cw)+'px';
-  bb.style.width=((BRK_B-BRK_A)*cw)+'px';
-  const rb=$('#rband');
-  rb.style.left=(WIN_A/HOURS*100)+'%';
-  rb.style.width=((WIN_B-WIN_A)/HOURS*100)+'%';
-  const kb=$('#brkband');
-  kb.style.left=(BRK_A/HOURS*100)+'%';
-  kb.style.width=((BRK_B-BRK_A)/HOURS*100)+'%';
+  const set=(el,a,b)=>{el.style.left=(LW+a*cw)+'px';el.style.width=((b-a)*cw)+'px';};
+  set($('#dayBand'),DAY_A,DAY_B);
+  set($('#band'),WIN_A,WIN_B);
+  set($('#brkBand'),BRK_A,BRK_B);
+  const pct=(a,b,el)=>{el.style.left=(a/HOURS*100)+'%';el.style.width=((b-a)/HOURS*100)+'%';};
+  pct(DAY_A,DAY_B,$('#dayband'));
+  pct(WIN_A,WIN_B,$('#rband'));
+  pct(BRK_A,BRK_B,$('#brkband'));
   $('#brkNote').style.left=(BRK_B/HOURS*100)+'%';
-  const tot=totals(), wt=tot.slice(WIN_A,WIN_B).reduce((a,v)=>a+v,0), total=planTotal();
+  $('#tailNote').style.left=(WIN_B/HOURS*100)+'%';
+  const tot=totals(), total=planTotal();
+  const dt=tot.slice(DAY_A,DAY_B).reduce((a,v)=>a+v,0);
+  const wt=tot.slice(WIN_A,WIN_B).reduce((a,v)=>a+v,0);
+  const tail=tot.slice(WIN_B).reduce((a,v)=>a+v,0);
   const bt=tot.slice(BRK_A,BRK_B).reduce((a,v)=>a+v,0);
   const crossing=filtered().filter(crossesBreak).length;
-  rb.innerHTML='17:00 → 02:00 <b>· '+fmtT(wt)+' t · '+(total?Math.round(wt/total*100):0)+'% of plan · '+(WIN_B-WIN_A)+' h</b>';
+  $('#dayband').innerHTML='08:00 → 17:00 DAY <b>· '+fmtT(dt)+' t · '+(total?Math.round(dt/total*100):0)+'% · '+(DAY_B-DAY_A)+' h</b>';
+  $('#rband').innerHTML='17:00 → 02:00 NIGHT <b>· '+fmtT(wt)+' t · '+(total?Math.round(wt/total*100):0)+'% · '+(WIN_B-WIN_A)+' h</b>';
+  $('#tailNote').innerHTML='02:00 → 05:00 · tail '+fmtT(tail)+' t';
   $('#brkNote').innerHTML='18:00 → 19:00 · rest · prayer · meal &nbsp;·&nbsp; '+fmtT(bt)+' t scheduled · '+crossing+' truck'+(crossing===1?'':'s')+' crossing';
   const laneRow=document.querySelector('.lane-row');
   if(laneRow){
@@ -814,7 +878,7 @@ function renderTrucks(){
     el.title='Loading duration '+tr.len+' h · '+slotLabel(tr.start)+' → '+slotLabel(tr.start+tr.len)+(crossesBreak(tr)?' · crosses ISHOMA 18:00–19:00':'');
     el.setAttribute('aria-label',tr.id+', '+l.name+', loading '+tr.len+' hours from '+slotLabel(tr.start)+' to '+slotLabel(tr.start+tr.len)+', '+fmtT(pay(tr))+' tons'+(crossesBreak(tr)?', crosses ISHOMA break':'')+'. Open details.');
     el.innerHTML='<span class="prog"></span>'
-      +'<span class="tic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h11V7H2zM13 10h5l3.4 3.4V16H13z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></span>'
+      +'<span class="tic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h11V7H2zM13 10h5l3.4 3.4V16H13z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></span>'
       +'<span class="tx"><span class="tid">'+tr.id+' <span class="st"></span>'+(crossesBreak(tr)?'<span class="brkic" title="Crosses ISHOMA">'+CUP+'</span>':'')+'</span>'
       +'<span class="tpay">'+fmtT(pay(tr))+' t<small>'+tr.len+' h</small></span></span>';
     if(q&&!(tr.id.toLowerCase().includes(q)||l.name.toLowerCase().includes(q)||('mbu '+l.mbu).includes(q)))el.classList.add('searchdim');
@@ -839,6 +903,7 @@ function renderChart(){
     const v=tot[i], bar=c.querySelector('.bar'), val=c.querySelector('.bval');
     const hPct=v/max*100;
     c.classList.toggle('zero',v===0);
+    c.classList.toggle('day',state.day&&inDay(i)&&v>0);
     c.classList.toggle('win',state.win&&inWin(i)&&v>0);
     c.classList.toggle('break',state.brk&&inBrk(i)&&v>0);
     c.classList.toggle('peak',v===peak&&v>0);
@@ -867,18 +932,25 @@ function drawChartSvg(tot,max,total){
     s+='<line x1="0" y1="'+y(max*f)+'" x2="'+W+'" y2="'+y(max*f)+'" stroke="rgba(207,197,167,.6)" stroke-dasharray="3 5"/>'
      +'<text x="4" y="'+(y(max*f)-3)+'" font-family="IBM Plex Mono,monospace" font-size="8" fill="#A5A28A">'+fmtT(max*f)+'</text>';
   });
+  if(state.day){
+    [DAY_A,DAY_B].forEach(i=>{
+      s+='<line x1="'+(i*cw)+'" y1="0" x2="'+(i*cw)+'" y2="'+H+'" stroke="rgba(94,166,58,.7)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    });
+    s+='<text x="'+((DAY_A+DAY_B)/2*cw)+'" y="10" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" font-weight="600" fill="#3E7A22">DAY 08–17</text>';
+  }
   if(state.win){
     [WIN_A,WIN_B].forEach(i=>{
       s+='<line x1="'+(i*cw)+'" y1="0" x2="'+(i*cw)+'" y2="'+H+'" stroke="rgba(214,164,10,.65)" stroke-width="1.5" stroke-dasharray="4 4"/>';
     });
+    s+='<text x="'+((WIN_A+WIN_B)/2*cw)+'" y="10" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" font-weight="600" fill="#8A6A06">NIGHT 17–02</text>';
   }
   if(state.brk){
     [BRK_A,BRK_B].forEach(i=>{
       s+='<line x1="'+(i*cw)+'" y1="0" x2="'+(i*cw)+'" y2="'+H+'" stroke="rgba(176,112,60,.75)" stroke-width="1.5" stroke-dasharray="3 3"/>';
     });
-    s+='<text x="'+((BRK_A+0.5)*cw)+'" y="10" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" font-weight="600" fill="#7C4A22">ISHOMA</text>';
+    s+='<text x="'+((BRK_A+0.5)*cw)+'" y="20" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" font-weight="600" fill="#7C4A22">ISHOMA</text>';
   }
-  s+='<line x1="'+(11*cw)+'" y1="0" x2="'+(11*cw)+'" y2="'+H+'" stroke="rgba(31,110,140,.45)" stroke-dasharray="4 4"/>';
+  s+='<line x1="'+(MID*cw)+'" y1="0" x2="'+(MID*cw)+'" y2="'+H+'" stroke="rgba(31,110,140,.45)" stroke-dasharray="4 4"/>';
   if(state.chart==='area'){
     let d='M0,'+y(tot[0]);
     for(let i=0;i<HOURS;i++){d+=' H'+((i+1)*cw)+' V'+y(tot[Math.min(i+1,HOURS-1)]);}
@@ -888,15 +960,15 @@ function drawChartSvg(tot,max,total){
     s+='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(233,162,27,.4)"/><stop offset="1" stop-color="rgba(233,162,27,.04)"/></linearGradient></defs>'
      +'<path d="'+d+'" fill="url(#ag)"/><path d="'+line+'" fill="none" stroke="#C77E0A" stroke-width="2" stroke-linejoin="round"/>';
     for(let i=0;i<HOURS;i++){
-      const col=tot[i]===0?'#A5A28A':(state.brk&&inBrk(i)?'#7C4A22':(state.win&&inWin(i)?'#8A6A06':'#8A5A06'));
-      s+='<text x="'+(i*cw+cw/2)+'" y="'+(y(tot[i])-6)+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="'+col+'">'+fmtT(tot[i])+'</text>';
+      const col=tot[i]===0?'#A5A28A':(state.brk&&inBrk(i)?'#7C4A22':(state.day&&inDay(i)?'#3E7A22':(state.win&&inWin(i)?'#8A6A06':'#8A5A06')));
+      s+='<text x="'+(i*cw+cw/2)+'" y="'+(y(tot[i])-6)+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="'+col+'">'+fmtT(tot[i])+'</text>';
     }
   }
   if(state.cum&&total>0){
     let cum=0, pts=[];
     for(let i=0;i<HOURS;i++){cum+=tot[i];pts.push([(i+1)*cw, padT+(1-cum/total)*ih]);}
     s+='<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#1F6E8C" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(31,110,140,.35))"/>'
-     +pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.4" fill="#1F6E8C"/>').join('')
+     +pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.2" fill="#1F6E8C"/>').join('')
      +'<text x="'+(W-4)+'" y="'+(padT-8)+'" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="#1F6E8C">Σ '+fmtT(total)+' t</text>';
   }
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
@@ -911,14 +983,14 @@ function renderManifest(){
   const tb=$('#maniBody');
   if(!list.length){tb.innerHTML='<tr><td colspan="9" class="mani-empty">No trucks match the current filter / search.</td></tr>';}
   else tb.innerHTML=list.map(t=>{
-    const l=lineOf(t.line), st=statusOf(t,state.t);
+    const l=lineOf(t.line), st=statusOf(t,state.t), dayFin=inDay(t.start+t.len-1);
     const nm=q?t.id.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'):t.id;
     return '<tr class="mrow'+(state.sel===t.id?' sel':'')+'" data-id="'+t.id+'">'
       +'<td class="tid">'+nm+'</td>'
       +'<td><span class="mbu m'+l.mbu+'" style="font-size:8px;padding:2px 5px">M'+l.mbu+'</span> '+l.name.replace('Line ','L')+'</td>'
       +'<td>'+slotLabel(t.start)+'–'+slotLabel(t.start+t.len)+(crossesBreak(t)?'<span class="brkchip">ISHOMA</span>':'')+'</td>'
       +'<td class="col-dur dur"><span>'+t.len+' h</span></td>'
-      +'<td class="fin">'+slotLabel(t.start+t.len)+'</td>'
+      +'<td class="fin'+(dayFin?' dayfin':'')+'">'+slotLabel(t.start+t.len)+'</td>'
       +'<td class="tl">'+leftText(t,state.t)+'</td>'
       +'<td class="pay">'+fmtT(pay(t))+' t</td>'
       +'<td><span class="stt '+st+'"><span class="d"></span>'+st+'</span></td>'
@@ -935,22 +1007,29 @@ function renderKpis(){
   const peak=Math.max(...tot,0);
   let win='—';
   if(peak>0){let a=tot.indexOf(peak),b=a;while(b+1<HOURS&&tot[b+1]===peak)b++;win=slotLabel(a)+' – '+slotLabel(b+1);}
-  const night=tot.slice(11).reduce((a,v)=>a+v,0);
+  const night=tot.slice(MID).reduce((a,v)=>a+v,0);
+  const dt=tot.slice(DAY_A,DAY_B).reduce((a,v)=>a+v,0);
   const wt=tot.slice(WIN_A,WIN_B).reduce((a,v)=>a+v,0);
-  const wp=total?Math.round(wt/total*100):0;
+  const dp=total?Math.round(dt/total*100):0, wp=total?Math.round(wt/total*100):0;
   const bt=tot.slice(BRK_A,BRK_B).reduce((a,v)=>a+v,0);
   const crossing=list.filter(crossesBreak);
+  const activeHours=tot.filter(v=>v>0).length;
   const idle=LINES.filter(l=>(state.filter==='all'||l.mbu===+state.filter)&&!state.trucks.some(t=>t.line===l.id)).map(l=>l.name.replace('Line ',''));
   $('#kTotal').textContent=fmtT(total);
   $('#kTrucks').textContent=list.length;
   $('#kAvg').textContent='avg '+(list.length?fmtT(total/list.length):'0')+' t';
   $('#kPeak').textContent=fmtT(peak);
   $('#kPeakWin').textContent=win;
+  $('#kActive').textContent=activeHours+' h of '+HOURS+' active';
+  $('#kDayT').textContent=fmtT(dt);
+  $('#kDayPct').textContent=dp+'% of plan';
+  $('#kDayH').textContent=(DAY_B-DAY_A)+' h window';
   $('#kWindowT').textContent=fmtT(wt);
   $('#kWindowPct').textContent=wp+'% of plan';
   $('#kBreak').textContent='ISHOMA '+fmtT(bt)+' t';
   $('#kFilterNote').textContent=state.filter==='all'?'all MBUs':'MBU '+state.filter+' only';
   $('#loadedMax').textContent=fmtT(total);
+  $('#insDay').innerHTML=fmtT(dt)+' t <small>· '+dp+'% of plan · '+(DAY_B-DAY_A)+' h · '+fmtT(dt/(DAY_B-DAY_A))+' t/h avg</small>';
   $('#insWindow').innerHTML=fmtT(wt)+' t <small>· '+wp+'% of plan · '+(WIN_B-WIN_A)+' h · '+fmtT(wt/(WIN_B-WIN_A))+' t/h avg</small>';
   $('#insBreak').innerHTML=fmtT(bt)+' t scheduled <small>· '+crossing.length+' truck'+(crossing.length===1?'':'s')+' crossing'+(crossing.length?' · '+crossing.map(t=>t.id).join(', '):'')+'</small>';
   $('#insPeak').innerHTML=fmtT(peak)+' t/h <small>· '+win+' · '+tot.filter(v=>v===peak&&v>0).length+' slots</small>';
@@ -1004,7 +1083,7 @@ function tick(ts){
   if(!state.playing){raf=null;return;}
   if(!lastTs)lastTs=ts;
   const dt=(ts-lastTs)/1000; lastTs=ts;
-  state.t=Math.min(HOURS,state.t+dt*1.5*state.speed);
+  state.t=Math.min(HOURS,state.t+dt*1.8*state.speed);
   paintTime();
   if(state.t>=HOURS){
     state.playing=false; setPlayIcon();
@@ -1050,7 +1129,7 @@ function deleteTruck(id){
 function mutate(id,fn,label){
   const tr=state.trucks.find(t=>t.id===id); if(!tr)return;
   const next={...tr}; fn(next);
-  if(next.start<0||next.start+next.len>HOURS){toast('Outside the 13:00–05:00 window',{err:true});return;}
+  if(next.start<0||next.start+next.len>HOURS){toast('Outside the 08:00–05:00 shift',{err:true});return;}
   if(overlaps(next.line,next.start,next.len,id)){toast('Slot conflict on '+lineOf(next.line).name,{err:true});return;}
   snapshot(); Object.assign(tr,next);
   renderAll(); if(state.sel===id)renderDrawer();
@@ -1076,13 +1155,15 @@ function renderDrawer(){
   const mb=$('#dwMbu'); mb.textContent='MBU '+l.mbu; mb.className='mbu m'+l.mbu;
   $('#dwTitle').textContent=tr.id;
   $('#dwSub').textContent=l.name+' · '+slotLabel(tr.start)+' → '+slotLabel(tr.start+tr.len);
-  const finInWin=inWin(tr.start+tr.len-1), brk=crossesBreak(tr);
+  const last=tr.start+tr.len-1, dayFin=inDay(last), brk=crossesBreak(tr);
+  const tagTxt=dayFin?'inside 08:00–17:00':(inWin(last)?'inside 17:00–02:00':'after 02:00');
+  const tagCls=dayFin?'tag day':(inWin(last)?'tag':'tag tail');
   $('#dwBody').innerHTML=
     '<div class="dw-big">'+fmtT(pay(tr))+' <small>t payload</small></div>'
     +'<div class="dw-cap">Loading <b>'+slotLabel(tr.start)+' → '+slotLabel(tr.start+tr.len)+'</b> · <b>'+tr.len+' h</b> from start to finish</div>'
-    +'<div class="dw-eta">'
+    +'<div class="dw-eta'+(dayFin?' dayfin':'')+'">'
       +'<div class="dw-eta-h"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'
-      +'Finish loading<span class="tag">'+(finInWin?'inside 17:00–02:00':'outside window')+'</span>'
+      +'Finish loading<span class="'+tagCls+'">'+tagTxt+'</span>'
       +(brk?'<span class="tag brk">crosses ISHOMA</span>':'')+'</div>'
       +'<div class="dw-eta-main">'
         +'<div class="dw-eta-fin"><div class="k">Truck complete at</div><div class="v">'+slotLabel(tr.start+tr.len)+'</div></div>'
@@ -1192,7 +1273,7 @@ function placeMove(e){
   ghost.classList.toggle('bad',bad);
   ghost.style.left='calc('+(slot/HOURS*100)+'% + 3px)';
   ghost.style.width='calc('+(state.newLen/HOURS*100)+'% - 6px)';
-  ghost.textContent=(bad?'conflict':'+ '+fmtT(state.newRate*state.newLen)+' t · '+state.newLen+' h · done '+slotLabel(slot+state.newLen));
+  ghost.textContent=(bad?'conflict':'+'+fmtT(state.newRate*state.newLen)+' t · '+state.newLen+' h · done '+slotLabel(slot+state.newLen));
   ghost.dataset.slot=slot; ghost.dataset.line=lane.dataset.lane; ghost.dataset.bad=bad;
 }
 function clearGhost(){if(ghost){ghost.remove();ghost=null;}}
@@ -1230,21 +1311,22 @@ function toast(msg,opt={}){
 }
 function exportCSV(){
   const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
-  const lines=[['Truck','MBU','Line','Start','Finishes','Duration h','Rate t/h','Payload t','Hours left at '+clockStr(state.t),'In 17:00-02:00 window','Crosses ISHOMA 18-19'].map(q).join(',')];
+  const lines=[['Truck','MBU','Line','Start','Finishes','Duration h','Rate t/h','Payload t','Hours left at '+clockStr(state.t),'In day 08-17','In night 17-02','Crosses ISHOMA 18-19'].map(q).join(',')];
   filtered().slice().sort((a,b)=>a.start-b.start||a.line.localeCompare(b.line)).forEach(t=>{
-    const l=lineOf(t.line);
-    lines.push([t.id,l.mbu,l.name,slotLabel(t.start),slotLabel(t.start+t.len),t.len,t.rate,pay(t),leftText(t,state.t),inWin(t.start+t.len-1)?'yes':'no',crossesBreak(t)?'yes':'no'].map(q).join(','));
+    const l=lineOf(t.line), last=t.start+t.len-1;
+    lines.push([t.id,l.mbu,l.name,slotLabel(t.start),slotLabel(t.start+t.len),t.len,t.rate,pay(t),leftText(t,state.t),inDay(last)?'yes':'no',inWin(last)?'yes':'no',crossesBreak(t)?'yes':'no'].map(q).join(','));
   });
   lines.push('');
   lines.push(['Time slot',...Array.from({length:HOURS},(_,i)=>slotLabel(i))].map(q).join(','));
   lines.push(['Total tonnage (t)',...totals().map(fmtT)].map(q).join(','));
-  lines.push(['17:00-02:00 window',...Array.from({length:HOURS},(_,i)=>inWin(i)?'yes':'no')].map(q).join(','));
+  lines.push(['Day 08:00-17:00',...Array.from({length:HOURS},(_,i)=>inDay(i)?'yes':'no')].map(q).join(','));
+  lines.push(['Night 17:00-02:00',...Array.from({length:HOURS},(_,i)=>inWin(i)?'yes':'no')].map(q).join(','));
   lines.push(['ISHOMA break',...Array.from({length:HOURS},(_,i)=>inBrk(i)?'yes':'no')].map(q).join(','));
   const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='truck-slot-plan-1300-0500.csv';
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='truck-slot-plan-0800-0500.csv';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  toast('Exported '+filtered().length+' trucks · window + ISHOMA flags + slot totals');
+  toast('Exported '+filtered().length+' trucks · 21 slots · window + ISHOMA flags');
 }
 
 /* ================= INIT ================= */
@@ -1278,6 +1360,12 @@ function init(){
     renderChart();
   });
   $('#cumTgl').addEventListener('click',function(){state.cum=!state.cum;this.classList.toggle('on',state.cum);this.setAttribute('aria-pressed',state.cum);renderChart();});
+  $('#dayTgl').addEventListener('click',function(){
+    state.day=!state.day;
+    this.classList.toggle('on',state.day); this.setAttribute('aria-pressed',state.day);
+    grid.classList.toggle('no-day',!state.day);
+    renderChart(); renderWindow(); paintTime();
+  });
   $('#winTgl').addEventListener('click',function(){
     state.win=!state.win;
     this.classList.toggle('on',state.win); this.setAttribute('aria-pressed',state.win);
@@ -1292,7 +1380,7 @@ function init(){
   });
   $('#addTgl').addEventListener('click',function(){
     state.add=!state.add;this.classList.toggle('on',state.add);this.setAttribute('aria-pressed',state.add);
-    $('#hintLine').innerHTML=state.add?'<b>Placement armed:</b> click a free slot on any line · ghost shows duration &amp; finish clock · Esc to cancel.':'Drag a truck to move it · click a box for its <i>finish time &amp; hours left</i> · <u>ISHOMA 18:00–19:00</u> is hatched · <b>Add truck</b> then click any free slot.';
+    $('#hintLine').innerHTML=state.add?'<b>Placement armed:</b> click a free slot on any line · ghost shows duration &amp; finish clock · Esc to cancel.':'Drag a truck to move it · click a box for its <i>finish time &amp; hours left</i> · <s>green 08–17</s> / <i>yellow 17–02</i> / <u>ISHOMA 18–19</u> · <b>Add truck</b> then click any free slot.';
     if(!state.add)clearGhost();
   });
   $('#newRate').addEventListener('change',e=>{state.newRate=+e.target.value;clearGhost();});
@@ -1326,7 +1414,8 @@ function init(){
     if(bc){const i=+bc.dataset.slot, tot=totals();
       const contributors=filtered().filter(t=>i>=t.start&&i<t.start+t.len);
       showCol(i,1);
-      tipShow('<b>'+slotLabel(i)+'</b> slot'+(inWin(i)?' <em>· window</em>':'')+(inBrk(i)?' <u>· ISHOMA</u>':'')+'<br>total '+fmtT(tot[i])+' t/h<br>'+contributors.length+' truck'+(contributors.length===1?'':'s')+': '+(contributors.map(t=>t.id).join(', ')||'—'),e.clientX,e.clientY);}
+      tipShow('<b>'+slotLabel(i)+'</b> slot'+(inDay(i)?' <s>· day</s>':'')+(inWin(i)?' <em>· night</em>':'')+(inBrk(i)?' <u>· ISHOMA</u>':'')
+        +'<br>total '+fmtT(tot[i])+' t/h<br>'+contributors.length+' truck'+(contributors.length===1?'':'s')+': '+(contributors.map(t=>t.id).join(', ')||'—'),e.clientX,e.clientY);}
   });
   grid.addEventListener('mousemove',e=>{if(tip.classList.contains('show'))tipMove(e.clientX,e.clientY);});
   grid.addEventListener('mouseout',e=>{
@@ -1378,4 +1467,3 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',ini
 </script>
 </body>
 </html>
-```
